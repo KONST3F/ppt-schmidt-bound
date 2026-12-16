@@ -1,0 +1,208 @@
+\section{Determinant estimates}\label{sec:det}
+
+\subsection{Two negative moments}\label{sec:moments}
+
+We next bound the terms of~\eqref{eq:5} involving tail indices.
+The spectral radius bound controls a determinant, even though it
+does not control the norm of the resolvent of a nonnormal matrix.
+This is the reason for estimating the trace products by Taylor
+coefficients of determinants.
+
+Define
+\[
+  z=2as\im\mu,\quad
+  F_\theta^2=|\det M|^2 e^{dz}
+             =\prod_j |a+i s\lambda_j|^2 e^{2as y_j}.
+\]
+Then
+\begin{equation}\label{eq:8}
+         \E F_\theta^{-4}\le M_*,
+          \qquad \E F_\theta^{-2}\le 1/\sqrt\alpha .
+\end{equation}
+For a factor with \(\delta_j>0\) put \(u_0=(1-|\lambda_j|^2)/\delta_j,\ w=2as
+y_j/\sqrt{\delta_j}\). Then \(0\le u_0\le1,\ w^2=2a^2s^2(1-u_0)\). Its
+reciprocal is \(f_j(\delta_j)\), with
+\[
+     f_j(q)=\frac{e^{-\sqrt q\,w}}{1-qs^2u_0-\sqrt q\,w},
+                          \qquad 0<q<1 .
+\]
+For each \(q\), the denominator corresponds to a point with imaginary part
+squared \(q(1-u_0)/2\) and real part squared \(1-q(1+u_0)/2\). In particular
+\(qs^2u_0+\sqrt q\,|w|<1\). In
+\[
+       q^{-1}\log f_j(q)=s^2u_0+
+               \sum_{l\ge2}\frac{(qs^2u_0+\sqrt q\,w)^l}{l q}
+\]
+the even part and the absolute value of the odd part in \(w\) are
+nondecreasing in \(q\), by the nonnegative coefficients in \(|w|\) and
+nonnegative powers of \(q\). Pairing \(s,-s\) gives the exponential of the
+even part times the hyperbolic cosine of the odd part, with common positive
+scaling of the arguments. Thus for \(k=1,2\),
+\(\E f_j(\delta_j)^{k\delta/\delta_j}\le\E f_j(\delta)^k\).
+In the last average one can drop the numerator for an upper bound.
+Indeed, for \(p=1-\delta s^2u_0\) and \(h=\sqrt\delta |w|\) we have
+\(0\le h<p\le1\) and \(\log((p+h)/(p-h))\ge2h/p\ge h\).
+Consequently
+\[
+  \frac{e^{-kh}}{(p-h)^k}+\frac{e^{kh}}{(p+h)^k}
+  \le \frac{1}{(p-h)^k}+\frac{1}{(p+h)^k}.
+\]
+
+For \(\lambda\) with nonzero real part, one has
+\begin{equation}\label{eq:9}
+    \E|a+i s\lambda|^{-2}=|\re\lambda|^{-1},\qquad
+    \E|a+i s\lambda|^{-4}
+                   =\frac{1+|\lambda|^2}{2|\re\lambda|^3}.
+\end{equation}
+The squared modulus is a positive quadratic form on the real unit circle with
+determinant \((\re\lambda)^2\) and trace \(1+|\lambda|^2\). Diagonalize and
+substitute the tangent for the first identity, then differentiate after adding
+a scalar multiple of the identity for the second. At \(q=\delta\), the latter
+expression is \((1-\delta u_0/2)(1-\delta(1+u_0)/2)^{-3/2}\), nondecreasing in
+\(u_0\), as is the former. For \(\delta>0\), apply H\"older's inequality:
+\[
+  \E F_\theta^{-2k}
+  \le \prod_{j:\delta_j>0}
+       \bigl(\E f_j(\delta_j)^{k\delta/\delta_j}\bigr)^{\delta_j/\delta}.
+\]
+Each inner expectation is bounded by the appropriate expression
+in~\eqref{eq:9} evaluated at \(q=\delta,\ u_0=1\).
+This gives~\eqref{eq:8}. Zero defects contribute unit factors, so
+the estimates also hold when \(\delta=0\).
+
+\subsection{Both indices in the tail}
+
+Write \(B=w_0 I+\sum_{j\ge1}w_jY_j\) for the matrix associated
+with a coefficient vector, retaining the chosen representation.
+On these coefficient vectors define the Hermitian form
+\[
+       Q(B)=\sum_{j\ge0}|w_j|^2+
+          2\re\!\left(\bar w_0\sum_{j\ge1}w_j\tr(Y_j)/d\right)
+\]
+with polarization conjugate-linear in the first slot. The form is nonnegative
+and \(|\det B|^2\le Q(B)^d\): bound the mean squared modulus of the
+eigenvalues by~\eqref{eq:1}, then use the arithmetic-geometric mean
+inequality.
+
+For \(B\) supported in the tail, \(Q(B)=\|w\|^2\). Write \(\mathcal
+H(B,C)=\tr(RBRC)\). Consider
+\[
+       p(\zeta)=\frac{\det(M+\zeta B)}{\det M}
+                                   e^{-dQ(M,B)\zeta}.
+\]
+The estimate \(\log t\le t-1\) applied to \(Q(M+\zeta B)\), using
+\(Q(M)=1-z\), gives \(|p(\zeta)|^2\le F_\theta^{-2} e^{dQ(B)|\zeta|^2}\). If
+\(p=1+a_1\zeta+a_2\zeta^2+\cdots\), then \((\log p)''(0)=2a_2-a_1^2=-\mathcal
+H(B,B)\).
+Use \(2|a_2|\eta^2\le1+|a_2|^2\eta^4\) and Parseval at radius
+\(\eta\):
+\[
+ \eta^2|\mathcal H(B,B)|\le
+       1+|a_1|^2\eta^2+|a_2|^2\eta^4\le F_\theta^{-2} e^{dQ(B)\eta^2}.
+\]
+Choose \(\eta^{-2}=dQ(B)\) for nonzero coefficients. Polarizing the symmetric
+bilinear form gives \(|\mathcal H(Y_i,Y_j)|\le ed F_\theta^{-2}\) for tail
+indices. Squaring, summing with weights \(b_i b_j\) and applying
+\eqref{eq:8} gives \(S_{\mathrm{tail}}\le e^2\beta^2 M_* d^2\),
+as used in~\eqref{eq:7}.
+
+For an exact check of the constant \(e^2<7.39\), let
+\[
+  P_8(t)=945\sum_{\nu=0}^7\frac{(2t)^\nu}{\nu!}+8t^8 .
+\]
+Then \(P_8'-2P_8=16t^7(1-t)\), so \(e^{-2t}P_8(t)\) increases
+on \([0,1]\). In particular \(e^2\le P_8(1)/945=6983/945<7.39\).
+
+\subsection{A mixed estimate valid in all sizes under consideration}
+
+One permissible \(C\) in~\eqref{eq:7} is
+\begin{equation}\label{eq:10}
+\begin{aligned}
+ C={}&\left(\frac d{d-2}\right)^{d-2}
+ \left[\sqrt{M_*(1+11r^2)}\right.\\[-2pt]
+ &\left.\qquad +\frac{1+2.8r}{d-2}
+      \left(1.1\delta\sqrt{M_*}+\frac{2m}{d}\alpha^{-1/4}\right)^2\right]
+        -\left(\frac{d-2}{d}\right)^2 .
+\end{aligned}
+\end{equation}
+In fact \(d^{-2}\E|\mathcal H(L,Y)|^2\le C\) for any tail combination \(Y\)
+with coefficient norm one. We have \(Q(L)=1+z,\ Q(M,L)=a^2\mu+s^2\bar\mu\).
+Take \(U=L/\sqrt{1+z}\), \(V\) a phase multiple of \(Y\) with \(\re
+Q(U,V)=0\), chosen separately for each angle. For \(B=U\pm V\), \(Q(B)=2\).
+This time use
+\[
+       p_B(\zeta)=\frac{\det(M+\zeta B)}{\det M} e^{-(d-2)Q(M,B)\zeta}.
+\]
+On \(|\zeta|^2=w=1/(d-2)\), the tangent to \(d\log t\) at \(d/(d-2)\) gives
+\[
+        |p_B|^2\le K_\theta=
+             (d/(d-2))^d e^{2z} F_\theta^{-2}.
+\]
+Indeed \(Q(M+\zeta B)=1-z+2\re(Q(M,B)\zeta)+2w\). Set
+\(\ell(B)=\tr(RB)-(d-2)Q(M,B)\). The first two nonconstant Taylor coefficients
+are \(\ell(B),\ (\ell(B)^2-\mathcal H(B,B))/2\). Parseval averaged over the
+two signs bounds their half-differences:
+\[
+      w|\ell(V)|^2+w^2|\ell(U)\ell(V)-\mathcal H(U,V)|^2\le K_\theta-1 .
+\]
+The two quantities squared on the left, with factors
+\(\sqrt w,w\) included, have linear combination
+\(w\mathcal H(U,V)\) with coefficients \(\sqrt w\,\ell(U),-1\). By
+Cauchy--Schwarz and \(L=\sqrt{1+z}\,U\),
+\begin{equation}\label{eq:11}
+       |\mathcal H(L,Y)|^2\le
+                  w^{-2}(K_\theta-1)(1+z+w|\ell(L)|^2).
+\end{equation}
+
+We record the linear error estimate
+\begin{equation}\label{eq:12}
+       |\ell(L)|\le 2|\mu|+1.1\sum_j\delta_j/|a+i s\lambda_j| .
+\end{equation}
+Indeed \(\ell(L)=2Q(M,L)+\sum_j(z_j-a^2\lambda_j-s^2\bar\lambda_j)\), with
+\(z_j\) from Section~\ref{sec:resolvent}. The identity
+\[
+ z_j-a^2\lambda_j-s^2\bar\lambda_j
+ =\frac{i s(1-|\lambda_j|^2)}{a+i s\lambda_j}+2as y_j z_j
+\]
+holds term by term. Since \(\sum_j x_j y_j=\im\tr(D^2)/2=0\),
+we may subtract \(2as y_j x_j\) after summing. The sum equals
+\[
+       \sum_j\left[\frac{i s(1-|\lambda_j|^2)}{a+i s\lambda_j}
+                                  +2as y_j(z_j-x_j)\right].
+\]
+Put \(S_1=|s|,\ A_1=|a|,\ y=|y_j|,\ u_1=1-|\lambda_j|^2\). In the numerator of
+\(z_j-x_j\) the coefficient of \(y_j\) is \(ia+s x_j\), of modulus at most
+one. Thus the numerator in the brackets is bounded by
+\[
+ S_1u_1+2A_1S_1y^2+2A_1 S_1^2 y(u_1+y^2)\le1.1(u_1+2y^2).
+\]
+By affinity in \(u_1\) check \(0\le u_1\le1-2y^2\) at its endpoints. At zero
+use \(A_1S_1+A_1 S_1^2 y\le1\); at the other end use the quadratic maximum
+\[
+\begin{aligned}
+ S_1-2S_1(1-A_1)y^2+2A_1S_1^2 y
+ &\le S_1(1+A_1^2(1+A_1)/2)\\
+ &\le1+A_1^3(1-A_1)(2+A_1)/4<1.1,
+\end{aligned}
+\]
+since \(S_1\le1-A_1^2/2,\ A_1^3(1-A_1)\le27/256\). This proves~\eqref{eq:12}.
+
+By~\eqref{eq:9}, each \(\E|a+i s\lambda_j|^{-4}\le M_*\), as in
+Section~\ref{sec:moments} with defect \(\delta_j\le\delta\). Consequently, by
+the triangle inequality in \(L^2\) and
+Cauchy--Schwarz applied to the two inverse squares,
+\[
+     (\E|\ell(L)/F_\theta|^2)^{1/2}
+        \le 2|\mu|\alpha^{-1/4}+1.1\delta\sqrt{M_*}.
+\]
+Also \(\E[(1+z)e^{2z}/F_\theta^2]\le\sqrt{M_*(1+11r^2)}\) by Cauchy--Schwarz.
+For the latter, odd powers of \(z\) have zero mean and \(\E z^{2l}\le
+r^{2l}/2\) for \(l\ge1\); the even part of \((1+z)^2e^{4z}\) has nonnegative
+coefficients. At \(r=0.3\), \((1+r^2)\cosh(4r)+2r\sinh(4r)\le1+22r^2\), hence
+also for smaller \(r\). Likewise \(e^{2r}\le1+2.8r\) by convexity; the
+endpoint checks follow from \(e^{1.2}<3.321,\ e^{0.6}<1.823\). Both
+exponential bounds follow by summing through degree ten and
+bounding the remainder by the first omitted term divided by
+\(1-1.2/12\). Insert these bounds in~\eqref{eq:11}, use
+\(|\mu|\le m/d\), and subtract at least one in the mean because
+\(\E z=0\). This gives~\eqref{eq:10}.

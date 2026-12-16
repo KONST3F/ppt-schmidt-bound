@@ -1,0 +1,139 @@
+\section{A rational rank-seven example in dimension four}
+\label{sec:example}
+
+This example is independent of the arguments for \(d\ge5\).
+Its range is a perturbation of a Hankel space, motivated by the
+construction in~\cite{JL}. The perturbation constrains the kernels
+of low-rank vectors in the range.
+
+\begin{proposition}\label{prop:example}
+There is a rational state \(\rho\) on \(\C^4\otimes\C^4\)
+with \(\rank\rho=7,\ \rho^\Gamma>0\) and \(\SN(\rho)=3\).
+\end{proposition}
+
+\begin{proof}
+Index coordinates from zero, put \(\varepsilon=1/1000\) and
+define \(V:\C^7\to\C^4\otimes\C^4\) by \(Vh=|X(h)\rangle\), where
+\[
+ X(h)_{ij}=h_{i+j}+\varepsilon h_1
+      (\delta_{i2}\delta_{j3}-\delta_{i3}\delta_{j2}).
+\]
+Taking the symmetric part shows that \(V\) is injective.
+Let \(T\) be real symmetric with
+\[
+ \diag T=(78,75,78,100,225,10000,3000000),\qquad
+ T_{04}=6,\quad T_{15}=49,\quad T_{26}=185,
+\]
+and all other strictly upper triangular entries zero.
+The three disjoint \(2\times2\) principal blocks on the indicated
+pairs are positive definite, as is \(T_{33}\). Hence \(T>0\).
+Define
+\[
+  R=VTV^\dagger,\qquad
+  \tr R=3021537+150\varepsilon^2,\qquad
+  \rho=R/\tr R .
+\]
+This gives a rational state of rank seven.
+
+\paragraph{Partial transpose.}
+We have \(R^\Gamma_{ij,kl}=R_{il,kj}\). A nonzero entry requires
+\(i-j\equiv k-l\pmod4\), since the perturbation shifts an index
+sum by four and \(T_{rs}=0\) for \(r\not\equiv s\pmod4\).
+In block \(b\), order the coordinates by \(j=0,1,2,3\) and take
+\(i=j+b\bmod4\). Write
+\[
+ u_\pm=49\pm75\varepsilon,\qquad
+ v_\pm=10000\pm98\varepsilon+75\varepsilon^2,\qquad
+ w=10000-75\varepsilon^2 .
+\]
+In order \(b=0,1,2,3\), the four blocks are
+\[
+\begin{gathered}
+ \begin{pmatrix}
+ 78&75&78&100\\75&78&100&225\\78&100&225&w\\100&225&w&3000000
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ 75&78&100&6\\78&100&225&u_+\\100&225&v_-&185\\6&u_+&185&100
+ \end{pmatrix},\\[6pt]
+ \begin{pmatrix}
+ 78&100&6&u_+\\100&225&u_-&185\\6&u_-&78&100\\u_+&185&100&225
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ 100&6&u_-&185\\6&75&78&100\\u_-&78&100&225\\185&100&225&v_+
+ \end{pmatrix}.
+\end{gathered}
+\]
+Expanding the successive leading principal minors gives the
+following entrywise lower bounds, one row per block:
+\[
+ \begin{pmatrix}
+ 78&459&18723&15000000000\\
+ 75&1416&12000000&16000000\\
+ 78&7550&450000&3400000\\
+ 100&7464&4200&25000000
+ \end{pmatrix}.
+\]
+Thus \(R^\Gamma>0\) by Sylvester's criterion. The rational
+calculations can be reproduced with
+\path{computations/rank_seven.py}.
+
+\paragraph{A quadratic form on the range.}
+Define
+\[
+ Q(h)=|h_0+h_4/5|^2+|h_2|^2-2|h_1|^2
+       -\tfrac25\re(\bar h_1 h_5)+\tfrac25\varepsilon|h_1|^2 .
+\]
+We claim \(Q(h)\ge0\) whenever \(\rank X(h)\le2\). This is
+immediate if \(h_1=0\). Otherwise, for \(r,s\in\ker X(h)\), both
+\(r^\top X(h)s\) and \(s^\top X(h)r\) vanish. The skew part gives
+\(r_2s_3-r_3s_2=0\). Thus the projection of the kernel to the last
+two coordinates has dimension at most one. Since the kernel has
+dimension at least two, it contains a nonzero
+\((a,b,0,0)^\top\).
+
+It follows that \(a h_i+b h_{i+1}=0\) for \(0\le i\le3\).
+Neither \(a\) nor \(b\) vanishes, since \(h_1\ne0\).
+Thus \(h_j=h_0 z^j\) for \(0\le j\le4\), with \(z=-a/b\)
+and \(h_0\ne0\). Subtract \(z^2,z^3\) times column zero from
+columns two and three, respectively. The resulting columns are
+supported on the last two rows. Column zero has nonzero first
+entry, so these two columns span a space of dimension at most one:
+\[
+ \det\begin{pmatrix}
+  0&h_5+\varepsilon h_1-h_0z^5\\
+  h_5-\varepsilon h_1-h_0z^5&h_6-h_0z^6
+ \end{pmatrix}=0.
+\]
+We conclude \(h_5=h_0z^5\pm\varepsilon h_1\). Substitution gives
+\[
+ Q(h)=|h_0|^2\bigl|1-|z|^2+z^4/5\bigr|^2
+             +\tfrac25(1\mp1)\varepsilon|h_1|^2\ge0 .
+\]
+
+If \(\SN(R)\le2\), every vector in a rank-at-most-two pure
+decomposition must lie in the range of \(R\): each vector in
+the kernel has zero squared inner product with each term.
+Thus the vectors have the form \(Vh_s\) with
+\(\rank X(h_s)\le2\). Applying a left inverse of \(V\) yields
+\(T=\sum_s h_s h_s^\dagger\). This would give
+\[
+ 0\le\sum_s Q(h_s)
+ =78+\tfrac25\cdot6+\tfrac1{25}\cdot225+78-2\cdot75
+          -\tfrac25\cdot49+\tfrac25\varepsilon\cdot75
+ =-\tfrac{217}{100},
+\]
+a contradiction. The opposite bound
+\(\SN(\rho)\le3\) is Lee's theorem~\cite[Theorem~1]{Lee}.
+\end{proof}
+
+\paragraph{On the rank.}
+Seven is the smallest possible rank under the extra condition
+\(\rho^\Gamma>0\); see Li, Wang and Duan~\cite{LWD} and
+Johnston and Lovitz~\cite[Sec.~1.2]{JL}. Indeed, rank at most six
+would give a projective kernel of dimension at least nine in
+\(\mathbb{CP}^{15}\). By the projective dimension theorem it would
+meet the six-dimensional Segre variety of product lines. For a
+nonzero product vector \(a\otimes b\) in the kernel, the expectation
+of \(\rho^\Gamma\) at \(a\otimes\bar b\) would vanish. This
+argument does not determine the minimum rank among all PPT
+states of Schmidt number three on this space.

@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion
+  % XeTeX uses Unicode text fonts.
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+\fi
+\usepackage[a4paper,textwidth=154mm,top=27mm,bottom=26mm,
+            headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=unicode]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{
+  pdftitle={Positive partial transpose excludes maximal Schmidt number in square systems},
+  pdfauthor={},pdfsubject={},pdfcreator={},pdfproducer={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\upshape Positive partial transpose and Schmidt number}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{%
+  \fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spr}{spr}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vecc}{vec}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+  \LARGE\bfseries
+  Positive partial transpose excludes maximal\\[3pt]
+  Schmidt number in square systems
+\end{center}
+\medskip
+\begin{abstract}
+A bipartite state on \(\C^d\otimes\C^d\) with positive partial transpose
+has Schmidt number at most \(d-1\) for every \(d\ge2\).
+In dimension five we find a separable compression by choosing two
+axes for successive Schur complements. A nonzero top Stiefel--Whitney
+class forces the two choices to exist simultaneously.
+In higher dimensions a separating witness would give a matrix pencil
+bounded in spectral radius. Positivity of the partial transpose forces
+one direction of the pencil to carry nearly all the weight, yet the
+resolvent averaged along this direction has too few positive
+eigenvalues. We quantify this conflict using determinant estimates
+and holomorphic spectral sums. The final scalar inequalities are
+analytic for \(d\ge32\); for \(6\le d\le31\) we certify them by
+rational interval arithmetic. We also give a rational state on
+\(\C^4\otimes\C^4\) of rank seven, with positive definite partial
+transpose and Schmidt number three.
+\end{abstract}
+\input{sections/01-result}
+\input{sections/02-compression}
+\input{sections/03-pencil}
+\input{sections/04-resolvent}
+\input{sections/05-determinants}
+\input{sections/06-head}
+\input{sections/07-disks}
+\input{sections/08-certificate}
+\appendix
+\input{sections/09-example}
+\section*{Formalization and review}
+The accompanying Lean~4 development proves Theorem~\ref{thm:main}
+for positive semidefinite matrices of arbitrary trace and verifies
+the rank-seven example in Proposition~\ref{prop:example}.
+It uses the box integral in the dimension-four supplement for Lee's
+common-kernel step and the analytic proof in the dimension-five
+supplement. The topological proof in Section~\ref{sec:compression},
+the consequences in Section~\ref{sec:result} and the minimal-rank
+argument under \(\rho^\Gamma>0\) are given here on paper.
+
+The mathematical proof, Lean formalization and manuscript were developed
+with a multi-agent AI system under human direction. The work has not
+undergone independent external peer review. The original text is
+licensed under CC~BY~4.0 and the original code under the Apache
+License, Version~2.0.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

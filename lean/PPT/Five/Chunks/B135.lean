@@ -1,0 +1,17 @@
+import PPT.Five.Arithmetic
+
+namespace PPT.Five
+open PPT.Finite (Box Axis Point Inside Descends splitBox)
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option Elab.async false
+private theorem node0 : LocalCover 1 ⟨5/256,11/512,49/60,133/160,15/32,65/128⟩ := coverOfChecked ⟨decode "DXBbaBDaabXaa", by decide +kernel⟩
+private theorem node1 : LocalCover 1 ⟨11/512,3/128,49/60,133/160,15/32,65/128⟩ := coverOfChecked ⟨decode "DXaaa", by decide +kernel⟩
+private theorem node2 : LocalCover 1 ⟨5/256,3/128,49/60,133/160,15/32,65/128⟩ := joinCovers .beta node0 node1 (by decide +kernel) (by decide +kernel)
+private theorem node3 : LocalCover 1 ⟨5/256,11/512,49/60,133/160,65/128,35/64⟩ := coverOfChecked ⟨decode "DXBDaabBcaXaa", by decide +kernel⟩
+private theorem node4 : LocalCover 1 ⟨11/512,3/128,49/60,133/160,65/128,35/64⟩ := coverOfChecked ⟨decode "DXaaa", by decide +kernel⟩
+private theorem node5 : LocalCover 1 ⟨5/256,3/128,49/60,133/160,65/128,35/64⟩ := joinCovers .beta node3 node4 (by decide +kernel) (by decide +kernel)
+private theorem node6 : LocalCover 1 ⟨5/256,3/128,49/60,133/160,15/32,35/64⟩ := joinCovers .x node2 node5 (by decide +kernel) (by decide +kernel)
+private theorem node7 : LocalCover 1 ⟨5/256,3/128,133/160,203/240,15/32,35/64⟩ := coverOfChecked ⟨decode "XBDaEaE", by decide +kernel⟩
+theorem frontier178 : LocalCover 1 ⟨5/256,3/128,49/60,203/240,15/32,35/64⟩ := joinCovers .delta node6 node7 (by decide +kernel) (by decide +kernel)
+end PPT.Five

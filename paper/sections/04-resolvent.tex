@@ -1,0 +1,167 @@
+\section{Inertia of the averaged resolvent}\label{sec:resolvent}
+
+Take \(\theta\) uniform on \([0,2\pi]\), and use \(\E\) for the
+average. Put
+\[
+ a=\cos\theta,\quad s=\sin\theta,\quad
+ M=aI+i sD,\quad L=i sI+aD,\quad R=M^{-1},\quad Z=LR.
+\]
+The real parts \(x_j\) are nonzero, so \(M\) is invertible.
+The operator of interest is the Hermitian matrix
+\[
+ S=\E\bigl[(R^\dagger\otimes R)F\bigr].
+\]
+The crucial effect of averaging is to remove every exchange between
+the two spectral half-planes, even when \(D\) is not normal.
+
+\begin{lemma}\label{lem:inertia}
+Let \(J_0=d^2+v^2\) and \(N=J_0+2d\). Then \(S\) has exactly
+\(N/4\) positive eigenvalues, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+A diagonalization \(D=V\diag(\lambda_j)V^{-1}\) gives a
+congruence of the diagonal case by \(V^{-\dagger}\otimes V\),
+where \(V^{-\dagger}=(V^{-1})^\dagger\). Indeed, moving the
+right factor of the similarity through \(F\) swaps its tensor
+factors. In the diagonal case the coefficient taking
+\(|\ell j\rangle\) to \(|j\ell\rangle\) is
+\[
+ \E\frac{1}{(a-i s\bar\lambda_j)(a+i s\lambda_\ell)}
+   =\frac{\epsilon_j+\epsilon_\ell}{\bar\lambda_j+\lambda_\ell}.
+\]
+The substitution \(t=\cot\theta\) gives the integral over the
+real line of \(1/((t-i\bar\lambda_j)(t+i\lambda_\ell))\)
+divided by \(\pi\). Partial fractions give the displayed value;
+for opposite signs it is zero, also by continuity when the
+denominator vanishes. The diagonal positions are positive. Each
+distinct unordered pair with equal signs gives an off-diagonal
+Hermitian block with exactly one positive eigenvalue. Thus the
+count, with \(p_\pm=\#\{j:\epsilon_j=\pm1\}\), is
+\(d+\binom{p_+}{2}+\binom{p_-}{2}=N/4\).
+\end{proof}
+
+By \(F(A\otimes B)=(B\otimes A)F\), direct multiplication gives
+\begin{equation}\label{eq:5}
+ \begin{aligned}
+ \tr\bigl(P(R^\dagger\otimes R)F\bigr)
+       &=\sum_{j\ge0}|\tr(X_jR)|^2,\\
+ \|P^{1/2}(R^\dagger\otimes R)FP^{1/2}\|_2^2
+       &=\sum_{i,j\ge0}|\tr(X_iRX_jR)|^2 ,
+ \end{aligned}
+\end{equation}
+where \(\|\cdot\|_2\) is the Frobenius norm. The second equality
+uses the trace of the square of a Hermitian matrix. Write \(S_0\)
+for the average of the second line. Since \(\tr(PS)\ge0\), it is
+bounded by the sum of the positive eigenvalues of \(P^{1/2}SP^{1/2}\).
+Cauchy--Schwarz on these eigenvalues, followed by convexity of
+squared norm, yields \(4(\tr(PS))^2/N\le S_0\).
+
+\subsection{Rotation of the leading pair}
+
+Define
+\[
+ t=\tr Z,\quad h_j=\tr(RY_j)\ (j>1),\quad
+ H=\sum_{j>1}b_j\E|h_j|^2,\quad u=1-\beta/2 .
+\]
+The transformation \((I,D)\mapsto(M,L)\) is a unitary rotation
+in the two coefficient indices. Moreover
+\(\E|\tr R|^2\ge\E|\tr(DR)|^2\): in the difference only
+equal signs contribute, and for \(\epsilon_j=\epsilon_\ell\)
+\[
+ \re\frac{\epsilon_j(1-\lambda_j\bar\lambda_\ell)}
+                 {\lambda_j+\bar\lambda_\ell}
+   =\frac{|x_j|(1-|\lambda_\ell|^2)+|x_\ell|(1-|\lambda_j|^2)}
+                {|\lambda_j+\bar\lambda_\ell|^2}\ge0 .
+\]
+Thus in the first line of~\eqref{eq:5} we may replace the
+weights \(1,b\) by their mean \(u\) for a lower bound after
+averaging. Rotating the pair gives
+\(\tr(PS)\ge u(d^2+\E|t|^2)+H\).
+
+The Cayley variables \(q_j=(1-\epsilon_j\lambda_j)/
+(1+\epsilon_j\lambda_j)\) satisfy \(|q_j|<1\). In terms of
+these variables the eigenvalues of \(Z\) are
+\[
+ z_j=\frac{i s+a\lambda_j}{a+i s\lambda_j}
+   =\epsilon_j\,\frac{1-q_j e^{-2i\epsilon_j\theta}}
+                         {1+q_j e^{-2i\epsilon_j\theta}} .
+\]
+The nonconstant Fourier frequencies for the two signs are
+disjoint. In particular \(\E z_j=\epsilon_j,\ \E z_j^2=1\)
+and \(|\E t|=v\). The tangent inequality for the square at
+\(uJ_0\) gives
+\begin{equation}\label{eq:6}
+ \frac{4u^2J_0^2}{N}
+ +\frac{8u^2J_0}{N}(\E|t|^2-v^2)
+ +\frac{8uJ_0}{N}H\le S_0 .
+\end{equation}
+
+There is also a gain from the weight \(b<1\) on the right.
+In the first \(2\times2\) block of the second line
+of~\eqref{eq:5}, replacing \(I,\sqrt b D\) by \(I,D\)
+increases the average by at least \(d^2g\), where
+\[
+ g=(2\beta-\beta^2)
+       \left(1-\frac{1-\sqrt\alpha}{d(1+\sqrt\alpha)}\right)^2 .
+\]
+Indeed, the increase is at least \(1-b^2\) times the squared
+norm of the unweighted second row: the two off-diagonal entries
+together contribute \(2(1-b)\) times a single square. Rotating
+only the columns gives row entries \(\tr(DR),\tr(DRZ)\).
+Using
+\[
+ \frac{1}{a+i s\lambda_j}
+ =\frac{(1+q_j)e^{-i\epsilon_j\theta}}
+             {1+q_j e^{-2i\epsilon_j\theta}},
+\]
+their first harmonics are sums of
+\(\epsilon_j(1-q_j)e^{-i\epsilon_j\theta}\) and
+\((1-q_j)e^{-i\epsilon_j\theta}\), respectively. All other
+harmonics have absolute frequency at least three. By Parseval
+the averaged squared norm is at least
+\[
+ 2\sum_{\epsilon=\pm1}
+       \left|\sum_{\epsilon_j=\epsilon}(1-q_j)\right|^2
+ \ \ge\ \left(d-\sum_j\re q_j\right)^2 .
+\]
+Finally \(\re q_j=(1-|\lambda_j|^2)/|1+\epsilon_j\lambda_j|^2
+\le\delta_j/(1+\sqrt\alpha)^2\), which gives the claim.
+
+\subsection{The scalar obstruction}
+
+Rotating both indices of the unweighted leading block gives
+entries \(d,t,t,\tr(Z^2)\). Differentiation in \(\theta\) gives
+\(M'=iL\), \(R'=-iZR\), \(Z'=i(I-Z^2)\); hence
+\(\tr(Z^2)=d+i t'\). For a mixed block, enlarge the weight \(b\)
+to one and rotate the leading index, obtaining
+\(h_j,\tr(ZRY_j)=i h'_j\). Periodicity gives \(\E t'=0\). Thus,
+writing \(S_{\mathrm{tail}}\) for the angular average of the sum over \(i,j>1\), we have
+\[
+ S_0\le 2d^2+2\E|t|^2+\E|t'|^2-d^2g
+       +2\sum_{j>1}b_j\E\bigl(|h_j|^2+|h'_j|^2\bigr)
+       +S_{\mathrm{tail}}.
+\]
+Define
+\[
+ M_*=\frac{1+\alpha}{2\alpha^{3/2}},\qquad
+ A=\min\{4,8u^2d/(d+2)-2\},
+\]
+and let \(Z_*,C\) be any bounds satisfying
+\[
+ \begin{aligned}
+ d^2Z_*&\ge\E|t'|^2-A(\E|t|^2-v^2),\\
+ d^2\beta C&\ge\sum_{j>1}b_j\,\E\bigl(|h'_j|^2-1.7|h_j|^2\bigr).
+ \end{aligned}
+\]
+Section~\ref{sec:det} proves \(S_{\mathrm{tail}}\le
+7.39\beta^2M_*d^2\). Since \(J_0/N\ge d/(d+2)\) and
+\(4ud/(d+2)-1\ge1.7\), substitution into~\eqref{eq:6} gives
+\begin{equation}\label{eq:7}
+ \boxed{\displaystyle
+ \frac{4u^2J_0^2/N-2J_0}{d^2}
+     \le Z_* -g+2\beta C+7.39\beta^2 M_* .}
+\end{equation}
+The subtraction in the definition of \(C\) makes the frequencies
+\(\pm1\) of each \(h_j\) contribute negatively. This will allow
+us to omit them in Section~\ref{sec:disks}.

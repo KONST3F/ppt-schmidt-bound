@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion
+  % XeTeX uses Unicode text fonts.
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+\fi
+\usepackage[a4paper,textwidth=154mm,top=27mm,bottom=26mm,
+            headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfencoding=unicode]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={A box-integral proof of the common-kernel step in dimension four},
+   pdfauthor={},pdfsubject={},pdfcreator={},pdfproducer={}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries A box-integral proof of the common-kernel\\[3pt]
+   step in dimension four}\\[6pt]
+  {\small Supplement to \emph{Positive partial transpose excludes maximal
+     Schmidt number in square systems}}
+\end{center}
+\begin{abstract}
+Lee proved that every two-ququart PPT state has Schmidt number at most
+three. We give an alternative proof of the conjugate-product incidence used
+in his common-kernel reduction. The computation is on a real rectangular
+box and uses only differential forms in coordinates and the fundamental
+theorem of calculus. We then include the Schur elimination and rank lift
+to specify the exact interface to the dimension-four argument.
+\end{abstract}
+
+\section{Statement and relation to Lee's result}\label{sec:statement}
+
+For \(\rho\ge0\), its Schmidt number \(\SN(\rho)\) is the least integer
+\(k\ge0\) for which \(\rho\) is a finite sum of \(|v\rangle\langle v|\)
+with coefficient matrices of rank at most \(k\). The empty sum gives
+\(\SN(0)=0\). PPT means that partial transposition in a fixed local
+orthonormal basis also yields a positive semidefinite operator.
+In this supplement \(\Gamma\) acts on the first subsystem.
+Transposing the whole operator interchanges the two conventions and
+preserves positivity.
+
+\begin{theorem}[Lee \cite{lee}]\label{thm:four}
+If \(\rho,\rho^\Gamma\ge0\) on \(\C^4\otimes\C^4\),
+then \(\SN(\rho)\le3\).
+\end{theorem}
+
+Lee proves the stronger statement that each nonzero PPT state admits a
+nonzero separable rank-two local compression. For the upper bound we
+can work with \(\rho>0\) and then pass to the limit. In fact the
+trace-one slice of the Schmidt-number-at-most-three cone is the convex
+hull of the compact set of rank-one projectors onto unit vectors of
+Schmidt rank at most three. It is compact in finite dimension, so the
+cone is closed. Applying the strict-input result to \(\rho+\varepsilon I\)
+and letting \(\varepsilon\) tend to zero suffices.
+
+Write \(\rho=\sum_{i,j}|i\rangle\langle j|\otimes R_{ij}\), and for
+\(u,v\in\C^4\) set
+\[
+ R_{uv}=\sum_{i,j}\bar u_i v_j R_{ij}= (\langle u|\otimes I)\rho(|v\rangle\otimes I).
+\]
+For Hermitian \(\rho\), \(R_{vu}=R_{uv}^{\dagger}\).
+Lee obtains a simultaneous zero of \(R_{uv}w\) and \(R_{vu}w\)
+from a partially conjugated product-incidence theorem of Kiem, Kye,
+and Na \cite{kiem}. We give a coordinate proof of precisely such a zero,
+in fact with \(w\) in a prescribed complex three-dimensional subspace.
+The box argument below is independent of positivity of \(\rho\).
+Its role is only to supply the common kernel, not to change credit for
+Theorem~\ref{thm:four} or for the compression step.
+
+\section{An equivariant zero on three unit spheres}\label{sec:zero}
+
+\begin{lemma}\label{lem:equiv}
+Let \(F:S^7\times S^7\times S^5\to\C^8\) be smooth, where these are
+the unit spheres of \(\C^4,\C^4,\C^3\), respectively.
+Assume its first four components transform by
+\(e^{i(-s+t+h)}\) and its last four by \(e^{i(s-t+h)}\) under
+\((u,v,w)\mapsto(e^{is}u,e^{it}v,e^{ih}w)\).
+Then \(F=0\) somewhere.
+\end{lemma}
+
+\begin{proof}
+Suppose every value is nonzero. We use an explicit trigonometric
+parameterization of each sphere. For a block of size \(m+1\)
+(\(m=3,3,2\)), use \(t_i\in[0,\pi/2]\) for \(1\le i\le m\)
+and \(\phi_j\in[0,2\pi]\) for \(0\le j\le m\), and set
+\[
+ z_j =
+ \begin{cases}
+  e^{i\phi_j}\bigl(\prod_{i=1}^{j}\sin t_i\bigr)\cos t_{j+1},
+                       &0\le j<m,\\[2pt]
+  e^{i\phi_m}\prod_{i=1}^{m}\sin t_i,&j=m .
+ \end{cases}
+\]
+The product with no factors is one.
+For all real parameter values \(\sum_j |z_j|^2=1\), by telescoping
+the squares. In particular all pullbacks we need are smooth on an open
+neighborhood of the closed \(19\)-dimensional parameter box
+\(\mathcal B\). The coordinates need not be injective. In the rest of the
+proof \(F_j\) denotes the pulled-back complex component.
+
+For block \(r\in\{1,2,3\}\), let
+\(V_r=\sum_j\partial_{\phi_{rj}}\) and define the real forms
+\[
+ \theta_r=\sum_j |z_{rj}|^2\,\dd\phi_{rj},\qquad
+ \omega_r=\dd\theta_r .
+\]
+Then \(\theta_r(V_s)=\delta_{rs}\) and
+\(\iota_{V_s}\omega_r=0\), since the moduli do not depend on phases
+and \(\sum_j\dd |z_{rj}|^2=0\). Call a form horizontal if insertion
+of any \(V_r\) gives zero. At each point the three \(V_r\) are
+independent, so a horizontal form factors through a real
+\(16\)-dimensional quotient of the parameter tangent space.
+Consequently every horizontal form of degree greater than \(16\)
+vanishes, and products of horizontal forms remain horizontal.
+
+For a component \(j\in\{1,\ldots,8\}\) let
+\(c_j=(-1,1,1)\) or \((1,-1,1)\) be its phase weight. Set
+\[
+   \theta^j=\sum_r c_{jr}\theta_r,\qquad
+   \kappa_j=\dd\theta^j=\sum_r c_{jr}\omega_r,\qquad
+   p_j=\frac{|F_j|^2}{\sum_k |F_k|^2}.
+\]
+Thus \(\sum_j p_j=1\). On the open set \(F_j\ne0\) set
+\(b_j=\im(\bar F_j\,\dd F_j)/|F_j|^2\). For \(F_j=x+iy\) this is
+\((x\,\dd y-y\,\dd x)/(x^2+y^2)\); its derivative is zero because
+\[
+ \dd(x\,\dd y-y\,\dd x)=2\,\dd x\wedge\dd y,\qquad
+ \dd(x^2+y^2)\wedge(x\,\dd y-y\,\dd x)
+       =2(x^2+y^2)\,\dd x\wedge\dd y .
+\]
+This check requires no choice of an argument. Differentiating the phase
+law gives \(b_j(V_r)=c_{jr}\).
+
+Choose a smooth function \(\chi:\R\to[0,1]\) equal to zero on
+\((-\infty,1/18]\) and one on \([1/9,\infty)\).
+For example one may take
+\(\chi(t)=f(18t-1)/(f(18t-1)+f(2-18t))\), where \(f(x)=e^{-1/x}\)
+for \(x>0\) and \(f(x)=0\) otherwise. Define
+\[
+ \alpha_j=
+ \begin{cases}
+  \chi(p_j)(b_j-\theta^j),&F_j\ne0,\\
+  0,&F_j=0 ,
+ \end{cases}
+ \qquad
+ \Omega_j=\kappa_j+\dd\alpha_j .
+\]
+The extension of \(\alpha_j\) is smooth because \(\chi(p_j)=0\)
+in a neighborhood of a zero of \(F_j\).
+The form \(\alpha_j\) is horizontal and invariant under the constant
+phase translations generated by all \(V_r\). Indeed \(p_j\), \(b_j\),
+and \(\theta^j\) are invariant, and \(b_j\) and \(\theta^j\)
+have the same values on \(V_r\). For a constant vector \(X\),
+\(\dd\alpha_j(V_r,X)=V_r(\alpha_j(X))-X(\alpha_j(V_r))=0\).
+Thus the \(\Omega_j\) are closed and horizontal.
+At each point some \(p_j\ge1/8>1/9\), hence \(\chi(p_j)=1\) on
+a neighborhood for that component. There
+\(\Omega_j=\kappa_j+\dd b_j-\dd\theta^j=0\).
+In particular \(\bigwedge_{j=1}^8\Omega_j=0\).
+
+Put \(\Theta=\theta_1\wedge\theta_2\wedge\theta_3\) and
+\[
+ \eta=-\sum_{j=1}^8
+   (\Omega_1\wedge\cdots\wedge\Omega_{j-1})
+       \wedge\alpha_j
+       \wedge(\kappa_{j+1}\wedge\cdots\wedge\kappa_8).
+\]
+The exterior derivative telescopes to
+\(\dd\eta=\bigwedge_j\kappa_j-\bigwedge_j\Omega_j=\bigwedge_j\kappa_j\).
+The horizontal degree of \(\eta\) is \(15\), so
+\(\dd\Theta\wedge\eta=0\): each summand contains
+\(\omega_r\wedge\eta\) of horizontal degree \(17\), up to moving
+the other \(\theta\)'s across it. Hence our top form is exact:
+\begin{equation}\label{eq:exact}
+     \Theta\wedge\bigwedge_{j=1}^8\kappa_j=\dd(-\Theta\wedge\eta).
+\end{equation}
+
+\paragraph{Boundary.}
+The forms in this primitive are built from pullbacks along the sphere
+parameterization. In particular \(\theta_r\) pulls back
+\(\sum_j\im(\bar z_j\,\dd z_j)\), and \(b_j\) is pulled back from
+the scalar phase form after applying \(F_j\).
+The cutoff is likewise pulled back; exterior differentiation commutes
+with pullback, including restriction to a face.
+At \(t_i=0\), the coordinate \(z_i\) and all subsequent coordinates
+vanish identically on the face. The tangent direction
+\(\partial_{\phi_i}\) therefore has zero image under the parameter map.
+At \(t_i=\pi/2\), use \(\partial_{\phi_{i-1}}\) instead.
+The restriction of each form of positive degree to such a face
+annihilates this direction, as does each wedge product in the
+primitive. Since an \(18\)-form on the \(18\)-dimensional tangent
+space that annihilates a nonzero vector is zero, these faces do not
+contribute. On paired \(\phi_j\) faces the parameter map and all
+derivatives agree after a translation by \(2\pi\); the restrictions of
+the primitive agree and cancel with opposite orientations.
+In rectangular coordinates an \(18\)-form is
+\(\sum_{k=1}^{19}(-1)^{k-1}f_k\,\dd x_1\wedge\cdots
+\wedge\widehat{\dd x_k}\wedge\cdots\wedge\dd x_{19}\).
+Its derivative has density \(\sum_k\partial_k f_k\).
+Thus the iterated one-variable fundamental theorem of calculus
+proves from \eqref{eq:exact} that the integral of the top form
+over \(\mathcal B\) is zero.
+
+\paragraph{Nonzero integral.}
+The even curvatures commute, so
+\[
+ \bigwedge_j\kappa_j=
+ (-\omega_1+\omega_2+\omega_3)^4(\omega_1-\omega_2+\omega_3)^4
+ =\bigl(\omega_3^2-(\omega_1-\omega_2)^2\bigr)^4 .
+\]
+The form \(\omega_r\) is pulled back from its own \(2m_r+1\)
+dimensional factor, where it is horizontal against the common phase
+direction. Thus \(\omega_r^{m_r+1}=0\).
+As \(m_1+m_2+m_3=8\), only the exponents \(3,3,2\) can survive.
+Their coefficient is \((-4)(-\binom63)=80\). Moving the
+even curvature powers past the \(\theta_r\) gives
+\[
+   \Theta\wedge\bigwedge_j\kappa_j
+      =80\,(\theta_1\wedge\omega_1^3)
+          \wedge(\theta_2\wedge\omega_2^3)
+          \wedge(\theta_3\wedge\omega_3^2).
+\]
+Within a block put \(r_i=\prod_{j=1}^i\sin^2 t_j\), with \(r_0=1\).
+Then the squared moduli are \(r_j-r_{j+1}\) and \(r_m\), whence
+\[
+  \theta=\dd\phi_0+\sum_{i=1}^m r_i(\dd\phi_i-\dd\phi_{i-1}),
+  \qquad
+  \omega=\sum_{i=1}^m\dd r_i\wedge(\dd\phi_i-\dd\phi_{i-1}).
+\]
+Only the \(\dd\phi_0\) term of \(\theta\) survives in
+\(\theta\wedge\omega^m\). The phase change to consecutive differences
+has determinant \(1\); the radial Jacobian is lower triangular,
+with diagonal entries \(r_{i-1}\sin(2t_i)\).
+In coordinate order \(\phi_0,t_1,\phi_1,\ldots,t_m,\phi_m\), the
+density is therefore \(m!\prod_{i=1}^m r_{i-1}\sin(2t_i)\).
+It is positive in the interior. Its block integral is
+\((2\pi)^{m+1}\), since
+\[
+ \int_0^{\pi/2}\!\sin^{2(m-i)}t\,\sin(2t)\,\dd t
+       =\frac{1}{m-i+1}
+\]
+and the \(m!\) cancels the product of these denominators.
+With the blocks in order \(1,2,3\), the full top-form integral
+is \(80(2\pi)^{11}>0\), the desired contradiction.
+\end{proof}
+
+\section{Compression, Schur elimination, and rank lift}\label{sec:lift}
+
+\paragraph{The incidence gives independent local directions.}
+Fix a complex three-plane in the second factor,
+identify it isometrically with \(\C^3\), and apply Lemma~\ref{lem:equiv}
+to \(F(u,v,w)=(R_{uv}w,R_{vu}w)\).
+The required phases follow from conjugate linearity in the first
+local variable and ordinary linearity in the other two.
+For \(\rho>0\), the resulting unit \(u,v,w\) have \(u,v\) independent.
+Indeed if \(v=\lambda u\), then \(\lambda\ne0\) and
+\(R_{uv}=\lambda R_{uu}\). The incidence would imply
+\[
+  0=\langle w,R_{uu}w\rangle
+    =\langle u\otimes w,\rho(u\otimes w)\rangle>0 .
+\]
+This is the only use of positivity in the incidence step.
+
+\paragraph{The compressed operator is separable.}
+Let \(L:\C^2\to\C^4\) have columns \(u,v\), and compress with \(L\):
+\[
+ H=(L^\dagger\otimes I)\rho(L\otimes I)
+   =\begin{pmatrix}D_0&F_0\\F_0^\dagger&D_1\end{pmatrix},
+ \qquad
+ H^\Gamma=\begin{pmatrix}D_0&F_0^\dagger\\F_0&D_1\end{pmatrix}\ge0 .
+\]
+Here \(F_0=R_{uv}\), and
+\(H^\Gamma=(L^{\mathsf T}\otimes I)\rho^\Gamma(\bar L\otimes I)\).
+The independence makes \(H\) strictly positive.
+By construction \(F_0w=F_0^\dagger w=0\).
+Let \(e_i=|i\rangle\otimes w\), \(h_i=|i\rangle\otimes D_iw\),
+and \(a_i=\langle w,D_iw\rangle>0\), \(i=0,1\).
+For both \(M=H,H^\Gamma\) we have
+\(Me_i=h_i\) and \(\langle e_i,h_j\rangle=\delta_{ij}a_j\).
+For \(M\ge0\), Cauchy--Schwarz in the semidefinite form
+\(\langle x,My\rangle\) gives
+\[
+                M-\frac{|Me\rangle\langle Me|}
+                               {\langle e,Me\rangle}\ \ge0
+           \qquad (\langle e,Me\rangle>0).
+\]
+Subtract the terms for \(i=0,1\) successively for both choices of \(M\).
+The \(i=0\) subtraction leaves the \(e_1\) column unchanged because
+\(\langle h_0,e_1\rangle=0\). The common subtracted operator is
+\[
+      B=\sum_{i=0}^1 |i\rangle\langle i|\otimes
+              \frac{|D_iw\rangle\langle D_iw|}{a_i}.
+\]
+It is separable and fixed by partial transposition on \(\C^2\).
+Consequently \(H-B\) is PPT and kills \(e_0,e_1\), so it is
+supported on \(\C^2\otimes w^\perp\). This is a \(2\times3\)
+PPT operator and hence separable by the qubit--qutrit PPT
+criterion \cite{horodecki,kraus}. Adding back \(B\) proves
+separability of \(H\). This is Lee's Schur elimination \cite{lee}.
+
+\paragraph{Lift through the two omitted dimensions.}
+For clarity, one can recover an orthogonal compression without
+assuming \(u,v\) orthogonal. With \(G=L^\dagger L\), let
+\(P=LG^{-1}L^\dagger\). The compression
+\((P\otimes I)\rho(P\otimes I)\) is
+\((LG^{-1}\otimes I)H(G^{-1}L^\dagger\otimes I)\) and inherits
+a product decomposition. It is nonzero for strict \(\rho\).
+Alternatively, as in the coordinate verification, extend the
+columns of \(L\) to an invertible local basis and lift the
+separable principal block in those coordinates.
+
+Here is the rank lift in projection language \cite{chen}.
+Take a Gram factor \(\rho=XX^\dagger\) and a product-column factor
+\(CC^\dagger=(P\otimes I)\rho(P\otimes I)\). Pad the factors to
+the same number of columns and let \(Y=(P\otimes I)X\).
+The row Gram matrices of \(Y\) and \(C\) agree, so the linear
+isometry taking the rows of \(Y\) to the corresponding rows of
+\(C\) extends to a unitary \(U\) acting on columns from the
+right, with \(YU=C\). Thus the columns of \(XU\) decompose \(\rho\).
+Their projections are the product columns of \(C\);
+their components in \(\ker P\otimes\C^4\) have Schmidt rank at most
+two. Subadditivity of matrix rank gives Schmidt rank at most
+\(1+2=3\) for each column of \(XU\).
+The same lift works in an invertible local frame, since such a
+change preserves the ranks of coefficient matrices.
+Closedness as in Section~\ref{sec:statement} now proves Theorem~\ref{thm:four} for
+arbitrary PPT \(\rho\). \hfill\(\square\)
+
+\paragraph{Formal interface.}
+The incidence needed for the square-state proof is the existence,
+for each strict input, of nonzero \(u,v,w\) with
+\(R_{uv}w=R_{vu}w=0\). The box calculation proves precisely this
+existence, with no premise on the Schmidt number.
+The algebraic adapter checks independence, changes local
+coordinates, applies the qubit--qutrit result after Schur elimination,
+and lifts the rank bound. These steps and the rectangular integral
+are distinct: the Lean development verifies the incidence as
+\texttt{PPT.Four.PolarExistence.ordinaryProductGate} and uses it
+in the square-system theorem.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lee}
+S.~Lee, \emph{Every two-ququart PPT state has Schmidt number at most three},
+\arxiv{2612.11228v2} (2026), Theorem~1 and Sections~II--IV.
+
+\bibitem{kiem}
+Y.-H.~Kiem, S.-H.~Kye, and J.~Na,
+\emph{Product vectors in the ranges of multi-partite states with positive partial
+transposes and permanents of matrices},
+Commun.\ Math.\ Phys.\ \textbf{338}, 621--639 (2015);
+\arxiv{1401.3181}.
+
+\bibitem{horodecki}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+\emph{Separability of mixed states: necessary and sufficient conditions},
+Phys.\ Lett.\ A \textbf{223}, 1--8 (1996);
+\arxiv{quant-ph/9605038}.
+
+\bibitem{kraus}
+B.~Kraus, J.~I.~Cirac, S.~Karnas, and M.~Lewenstein,
+\emph{Separability in \(2\times N\) composite quantum systems},
+Phys.\ Rev.\ A \textbf{61}, 062302 (2000);
+\arxiv{quant-ph/9912010}.
+
+\bibitem{chen}
+L.~Chen, Y.~Yang, and W.-S.~Tang,
+\emph{Schmidt number of bipartite and multipartite states under local projections},
+Quantum Inf.\ Process.\ \textbf{16}, 75 (2017), Lemma~15(i);
+\arxiv{1609.05100}.
+\end{thebibliography}
+\end{document}
+

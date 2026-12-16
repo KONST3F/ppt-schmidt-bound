@@ -1,0 +1,204 @@
+\section{Holomorphic spectral sums on disks}\label{sec:disks}
+
+The mixed term is the only one that needs a different estimate
+for the finite range. Its angular Fourier coefficients can be
+written as derivatives with respect to an auxiliary complex
+parameter. Bounds on a carefully placed disk then control their
+weighted sum without estimating the eigenvectors of \(D\).
+
+Take any unit-norm coefficient combination \(Y\) of the tail matrices \(Y_j\),
+and consider the eigenvalues of \(D+\zeta Y\). By~\eqref{eq:1},
+\(|\lambda(\zeta)|^2\le\tau=1+|\zeta|^2\). Their total defect is
+\begin{equation}\label{eq:14}
+ \begin{aligned}
+ \Lambda(\zeta)&=\sum_\lambda(\tau-\re(\lambda(\zeta)^2))\\
+   &=\delta+d|\zeta|^2-2\re(\zeta c_Y)-\re(\zeta^2\tr(Y^2)),
+                     \qquad c_Y=\tr(DY) .
+\end{aligned}
+\end{equation}
+By~\eqref{eq:1}, \(|\tr(Y^2)|\le d\). The squared norm of the
+first row of \(G\) in Section~\ref{sec:pencil} gives
+\(|c_Y|^2\le d^2(1-(1-\delta/d)^2)=:K=2d\delta-\delta^2\).
+Throughout this section put \(x_0=\re\tr D,\ t_Y=\tr Y\).
+
+Consider a closed disk \(|\zeta-o|\le R_0\) with
+\[
+ \rho_0=R_0^2-|o|^2>0,\quad (R_0+|o|)^2\le U,\quad
+           |\re\lambda(\zeta)|\ge a_0,\qquad 0<a_0\le0.7,
+\]
+the spectral condition holding on the entire disk. Set
+\[
+ B=\max\left\{0.204,\frac{1}{4a_0(1+\sqrt{(1-a_0)/2})^2}\right\},
+ \qquad z=\frac{2+U-2a_0}{2+U+2a_0}.
+\]
+If also \(\Lambda\le L_0\) on the disk, decrease \(z\) to \(\min(z,BL_0+U^2/16)\).
+
+\begin{lemma}[Disk estimate]\label{lem:disk} For \(h=\tr(RY)\), one has
+\begin{equation}\label{eq:15}
+ \frac{\E(|h'|^2-1.7|h|^2)}{d^2}
+  \le\frac{7.3+8.7z}{1-z}\frac{R_0^2}{d^2\rho_0^2}
+      \left(\frac{B(\delta+d\rho_0)+d U\rho_0/16}{1-U/(2+U+2a_0)}\right)^2 .
+\end{equation}
+
+\end{lemma}
+\begin{proof} For each eigenvalue set \(\epsilon=\sgn\re\lambda,\
+q=(1-\epsilon\lambda)/(1+\epsilon\lambda),\ X=|\re\lambda|,\
+l=\tau-\re(\lambda^2)\). We claim
+\begin{equation}\label{eq:16}
+   |q|^2\le z,\qquad \re q\ge-\frac{U}{2+U+2a_0},\qquad
+                        |q|^2\le B l+|\zeta|^4/16.
+\end{equation}
+The first bound before the optional decrease, and the second, follow from
+\(|q|^2=(1+|\lambda|^2-2X)/(1+|\lambda|^2+2X)\), \(\re
+q=(1-|\lambda|^2)/(1+|\lambda|^2+2X)\). If \(X\ge1\), the numerator of
+\(|q|^2\) is \((X-1)^2+(\im\lambda)^2\le|\zeta|^4/4+l/2\) and the denominator
+is at least four. If \(X<1\), set \(w=1-\re(\lambda^2)>0\). Then
+\[
+ \frac{|q|^2}{w}=\frac{w-2X(1-X)}{w(w+2X(1+X))}
+               \le\frac1{4X(1+\sqrt{(1-X)/2})^2}.
+\]
+Indeed maximize over \(w>0\) at \(w=2X(1-X)+\sqrt{8X^2(1-X)}\). On
+\([a_0,0.7]\) use the endpoints, since \(X(1+\sqrt{(1-X)/2})^2\) is concave;
+the right endpoint gives less than \(0.204\). For \(0.7\le X<1\),
+\[
+   |q|^2\le\frac{(1-X)^2+(\im\lambda)^2}{(1+X)^2}\le l/(1+X)^3 ,
+\]
+the latter inequality being \(X((\im\lambda)^2-(1-X^2))\le|\zeta|^2\). This
+proves~\eqref{eq:16}, including the optional decrease.
+
+In the eigenbasis of \(D\), the coefficient of \(h\) at frequency
+\(-(2k+1)\epsilon\), \(k\ge1\), is
+\[
+             \sum_{j:\epsilon_j=\epsilon}(1+q_j)(-q_j)^k\,Y_{jj},
+\]
+where \(Y_{jj}\) is taken after the same, possibly nonunitary, similarity.
+Consider the spectral sums
+\[
+   G_{\epsilon,k}(\zeta)=
+     \sum_{\lambda:\sgn\re\lambda=\epsilon}
+              -2\epsilon(-1)^k\int_0^q \frac{t^k}{1+t}\,dt .
+\]
+Use the straight segment. These are holomorphic even at eigenvalue collisions
+by the holomorphic functional calculus: take the scalar function to be zero on
+the opposite half-plane and trace its local resolvent formula. At zero the
+spectrum is simple, so the derivatives of the eigenvalues are \(Y_{jj}\) by
+differentiation of the eigenvector equation. Since
+\(d\lambda=-2\epsilon\,dq/(1+q)^2\), the desired Fourier coefficient equals
+\(G'_{\epsilon,k}(0)\).
+
+Form a vector of both signs and the first \(n\) positive indices \(k\), each
+component multiplied by \(\sqrt{(2k+1)^2-1.7}\). A single eigenvalue
+contributes to this vector of primitives a Euclidean norm at most
+\[
+              \frac{|q|^2}{1-U/(2+U+2a_0)}
+                          \sqrt{\frac{7.3+8.7z}{1-z}} .
+\]
+Indeed integrate the monomial, bounding \(|1+t|^{-1}\) by~\eqref{eq:16}. The
+squared multiplier \(4((2k+1)^2-1.7)/(k+1)^2\) is \(7.3\) at \(k=1\) and at
+most 16 thereafter. Summing by the triangle inequality replaces \(|q|^2\) by
+\(B\Lambda+d|\zeta|^4/16\).
+
+To estimate the derivative at the off-center point use
+\[
+             \zeta=o+R_0\frac{w-o/R_0}{1-\bar o w/R_0}.
+\]
+This maps zero to zero with derivative \(\rho_0/R_0\). On \(|w|=1\) the means
+of \(\zeta,\zeta^2\) vanish. By the circle equation the mean of \(|\zeta|^2\)
+equals \(\rho_0\), and that of \(|\zeta|^4\) is at most \(U\rho_0\). The mean
+of~\eqref{eq:14} is \(\delta+d\rho_0\). Cauchy's formula for the first Taylor
+coefficient now bounds the derivative norm by the mean norm times
+\(R_0/\rho_0\). Square, let \(n\to\infty\), use Parseval and discard the
+negative contributions at frequencies \(\pm1\). This proves~\eqref{eq:15}.
+\end{proof}
+
+\subsection{Choosing disks}
+
+We use the following elementary parity fact. For an odd number \(n\) of reals
+in \([-\sqrt\tau,\sqrt\tau]\) the sum of squares is at most \((n-1)\tau\) plus
+the square of the sum. Maximize on the slice of the cube with prescribed sum.
+At a vertex at least \(n-1\) coordinates are endpoints. They must cancel if
+the absolute sum is below \(\sqrt\tau\); otherwise the inequality is
+automatic.
+
+\paragraph{First choice.} For \(L_0=1-a_0^2>\delta\), take
+\begin{equation}\label{eq:17}
+\begin{aligned}
+ \rho_0&=(L_0-\delta)/(2d),\qquad
+ o=\overline{c_Y}/(2d),\qquad R_0^2=\rho_0+|o|^2,\\
+ U&=\bigl(\sqrt{\rho_0+K/(4d^2)}+\sqrt K/(2d)\bigr)^2 .
+\end{aligned}
+\end{equation}
+The disk condition \(2d|\zeta|^2-2\re(\zeta c_Y)\le L_0-\delta\) ensures
+\(\Lambda\le L_0\) by~\eqref{eq:14}. Each defect is nonnegative, so each
+\((\re\lambda)^2\ge\tau-L_0\ge a_0^2\). Thus the right side of~\eqref{eq:15},
+with \(R_0^2\) replaced by \(\rho_0+K/(4d^2)\), is another permissible \(C\).
+
+When \(d\) is odd, in \emph{this last replacement only}, one may decrease
+\(K\) to its minimum with
+\begin{equation}\label{eq:18}
+          K'=\frac{(m\sqrt{b\Delta}+\sqrt{\Delta((2d-1)\beta+b\Delta)})^2}
+                    {\beta},\qquad \Delta=m^2-\alpha .
+\end{equation}
+In fact \(x\ge\sqrt\alpha\) by~\eqref{eq:4}, so \(\Delta\ge0\). By the parity
+fact applied to real parts,
+\(\Lambda(\zeta)\ge\tau-(x_0+\re(\zeta t_Y))^2\).
+Combining with~\eqref{eq:14} gives for all \(\zeta\)
+\[
+      0\le\Delta-2\re(\zeta(c_Y-x_0t_Y))+(2d-1+|t_Y|^2)|\zeta|^2.
+\]
+Hence \(|c_Y-x_0 t_Y|^2\le\Delta(2d-1+|t_Y|^2)\). The weighted triangle
+inequality using \(\sum b_j|t_{Y_j}|^2\le b\Delta\) over the tail gives \(\sum
+b_j|c_{Y_j}|^2\le\beta K'\). At fixed \(U\),~\eqref{eq:15} is linear in
+\(R_0^2\).
+
+\paragraph{Second choice, needed only at \(d=6,\ v=0\).} In the mixed sum
+defining \(C\) before~\eqref{eq:7}, the tail matrices and weights can be
+replaced, preserving both sums of squares and total weight, so that for each
+new normalized combination \(Y\),
+\begin{equation}\label{eq:19}
+                       |t_Y|\le T_0=\min(d,\sqrt{b(m^2-x^2)/\beta}).
+\end{equation}
+To see this, on coefficient space take the form
+\[
+ \left|\tr\sum_{j>1}\sqrt{b_j}\,w_j Y_j\right|^2
+                  -\frac{b(m^2-x^2)}\beta\sum_{j>1}b_j |w_j|^2 .
+\]
+Its trace is nonpositive by~\eqref{eq:3}. Taking a Fourier basis relative to
+an eigenbasis makes all diagonal entries equal. For each new column use weight
+\(\sum b_j|w_j|^2\) and divide the matrix in the first term by the square root
+of this weight, omitting zeros. This gives~\eqref{eq:19}, with the trivial
+bound \(d\) from~\eqref{eq:1}. Unitary invariance and linearity in \(Y\)
+preserve the mixed sums for both \(h\) and \(h'\); no other estimate needs
+this change of representation.
+
+For \(k>0\) define
+\[
+\begin{aligned}
+ H_0&=2-\delta-(2+1/k)a_0^2-(1+k)x^2,\\
+ Q_0&\ge2(d-1)+(1+k)T_0^2,\qquad J=\sqrt K+(1+k)xT_0 .
+\end{aligned}
+\]
+If \(H_0>0\), use
+\begin{equation}\label{eq:20}
+\begin{aligned}
+ \rho_0&=H_0/Q_0,\qquad o=\overline{c_Y-(1+k)x_0t_Y}/Q_0,\\
+ R_0^2&=\rho_0+|o|^2,\qquad
+ U=\bigl(\sqrt{\rho_0+J^2/Q_0^2}+J/Q_0\bigr)^2 .
+\end{aligned}
+\end{equation}
+Single out any one real part \(X\) of an eigenvalue and use the odd parity
+fact on the remaining \(d-1\). Then
+\[
+\begin{aligned}
+ \Lambda(\zeta)&\ge 2\tau-X^2-(x_0+\re(\zeta t_Y)-X)^2\\
+       &\ge 2\tau-(2+1/k)X^2-(1+k)(x_0+\re(\zeta t_Y))^2 .
+\end{aligned}
+\]
+By~\eqref{eq:14},
+\[
+   (2+1/k)X^2\ge
+     2-\delta-(1+k)x^2-Q_0|\zeta|^2+2\re(\zeta(c_Y-(1+k)x_0 t_Y)).
+\]
+On the disk this is at least \((2+1/k)a_0^2\). Thus~\eqref{eq:15} gives
+another \(C\), this time without the optional \(L_0\) bound and with \(R_0^2\)
+bounded by \(\rho_0+J^2/Q_0^2\).

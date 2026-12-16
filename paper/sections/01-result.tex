@@ -1,0 +1,131 @@
+\section{The square bound}\label{sec:result}
+
+Let \(M_d\) denote the complex \(d\times d\) matrices. We identify a
+bipartite vector with its coefficient matrix, writing
+\[
+  |X\rangle=\sum_{i,j}X_{ij}|i\rangle |j\rangle,\qquad
+  [X]=|X\rangle\langle X|,\qquad F|ij\rangle=|ji\rangle .
+\]
+The Schmidt rank of \(|X\rangle\) is \(\rank X\). For a positive
+semidefinite operator \(\rho\), its Schmidt number \(\SN(\rho)\) is
+the least integer \(k\ge0\) for which \(\rho\) is a finite sum of
+\([X]\) with \(\rank X\le k\). The empty sum gives \(\SN(0)=0\).
+For \(k\ge1\) the cone \(\SN(\rho)\le k\) is closed because its
+trace-one section is the convex hull of a compact set in finite
+dimensions. For \(k=1\) this is the separable cone.
+
+Write \(\Gamma\) for partial transpose. The two choices of subsystem
+differ by full transpose, so either tests positivity of the partial
+transpose (PPT). No positivity condition after arbitrary global
+unitaries is required.
+
+\begin{theorem}\label{thm:main}
+For every integer \(d\ge2\), if \(\rho\ge0\) and \(\rho^\Gamma\ge0\)
+on \(\C^d\otimes\C^d\), then
+\(\SN(\rho)\le d-1\).
+\end{theorem}
+
+Equivalently, \(\rho\) is a finite sum of \([X]\) with singular
+coefficient matrices \(X\). Their kernels need not coincide. For
+nonzero \(\rho\), dividing by its trace gives the equivalent statement
+for states. In the language of Choi
+matrices, this is Conjecture~II.1 of Christandl, M\"uller-Hermes and
+Wolf~\cite{CMHW}; see also An and Lee~\cite[Sec.~I]{AnLee} for the
+distinction between ordinary PPT and spectral assumptions.
+Johnston and Lovitz~\cite{JL} give a lower bound
+\(d-\lfloor\sqrt{2d-1}\rfloor\) on the largest possible Schmidt
+number of a PPT state in these dimensions. Theorem~\ref{thm:main}
+does not assert that \(d-1\) is attained for all \(d\), nor does it
+give the same conclusion for unequal local dimensions.
+
+\paragraph{Small dimensions.}
+For \(d=2\), the theorem is the two-qubit PPT criterion~\cite{HHH}.
+For \(d=3\), the question was studied by Sanpera, Bru\ss{} and
+Lewenstein~\cite{SBL}. The bound follows from the \(2\times3\)
+criterion~\cite{HHH} by Lemma~\ref{lem:lift} below; see
+also~\cite{YLT} for its positive-map formulation.
+For \(d=4\), we invoke Lee's separable-compression theorem
+\cite[Theorem~1]{Lee}. Singh~\cite{Singh} constructs a rank-eight PPT
+state attaining Schmidt number three. Appendix~\ref{sec:example} gives
+a rank-seven example by a different construction.
+
+\paragraph{Proof strategy.}
+In dimension five we seek one two-dimensional compression whose
+separability can be proved by removing two columns of blocks. Each
+removal needs a diagonalizing axis, but the axes may differ. This
+freedom yields a nonzero characteristic class in
+Section~\ref{sec:compression}.
+
+For \(d\ge6\) we argue by contradiction. A witness for maximal
+Schmidt number singles out an invertible matrix. Normalizing this
+matrix to the identity turns the witness condition into a spectral
+radius bound for a linear pencil (Section~\ref{sec:pencil}). The
+partial transpose gives a quadratic trace bound that concentrates
+the weights of the pencil on one matrix \(D\). The second estimate
+uses the inertia of an average of resolvents of \(D\), in which the
+two spectral half-planes no longer interact. It yields the necessary
+inequality~\eqref{eq:7}. Sections~\ref{sec:det} and~\ref{sec:head}
+exclude this inequality in dimensions at least \(32\).
+Sections~\ref{sec:disks} and~\ref{sec:cert} treat the remaining
+dimensions using a sharper estimate and a finite cover by rational
+boxes. All terminating decimals in estimates denote exact rationals.
+
+\subsection{Consequences}
+
+\begin{corollary}\label{cor:decomp}
+For \(d\ge2\), every \((d-1)\)-positive linear map \(M_d\to M_d\) is decomposable:
+it is the sum of a completely positive map and the output transpose
+of a completely positive map.
+\end{corollary}
+
+\begin{proof}
+Use \(C_T=\sum_{i,j}|i\rangle\langle j|\otimes
+T(|i\rangle\langle j|)\). The quadratic form of \(C_T\) on
+\(\sum_{s=1}^k\overline{u_s}\otimes v_s\) equals
+\(\sum_{s,t}\langle v_s,T(|u_s\rangle\langle u_t|)v_t\rangle\).
+Thus \(k\)-positivity, tested on rank-one inputs of
+\(\id_k\otimes T\), is dual to Schmidt number at most \(k\).
+The dual of the PPT cone under the trace pairing is
+\(\{A+B^\Gamma:A,B\ge0\}\). Indeed, this sum is closed, since a
+bound on the trace of the sum bounds both positive summands before
+transposition. Duality and Theorem~\ref{thm:main} give the asserted
+decomposition via the Choi correspondence, with \(\Gamma\) on the
+output. Reversing this argument recovers the theorem.
+\end{proof}
+
+\begin{corollary}[Schmidt number iteration, {\cite[Sec.~II.2]{CMHW}}]
+Let \(d\ge2\) and let \(T:M_d\to M_d\) be completely positive and completely copositive.
+For \(1\le k\le d-1\) the Choi matrix of \(T^{2^k-1}\) has Schmidt
+number at most \(d-k\), with zero allowed. In particular
+\(T^{2^{d-1}-1}\) is entanglement breaking.
+\end{corollary}
+
+\begin{proof}
+We recall the iteration in~\cite[Lemma~II.2 and Theorem~II.2]{CMHW}.
+The case \(k=1\) is Theorem~\ref{thm:main}. Suppose
+\(S=T^{2^k-1}\) has Kraus matrices of rank at most \(m=d-k\ge2\),
+as follows by decomposing its Choi matrix. Factor each Kraus matrix
+as \(A_i B_i\) through \(\C^m\). In \(S\circ T\circ S\), the maps
+\[
+    X\longmapsto B_i T(A_j X A_j^\dagger) B_i^\dagger
+       \quad (X\in M_m)
+\]
+are completely positive and completely copositive. Apply
+Theorem~\ref{thm:main} in size \(m\) before restoring the outer
+factors \(A_i\) and \(B_j\), which cannot increase the ordinary
+rank of an individual Kraus matrix. The resulting power is
+\(T^{2^{k+1}-1}\). At the final step a rank-one Kraus representation is
+entanglement breaking.
+\end{proof}
+
+\paragraph{Preparation cost.}
+A state of Schmidt number at most \(k\) can be prepared exactly
+from one maximally entangled vector of rank \(k\) by local operations
+and one classical message. For a normalized pure component with
+squared Schmidt coefficients \(p_i\), padded with zeros, Alice uses
+the \(k\) diagonal Kraus matrices with entries \(\sqrt{p_{i+s}}\),
+with indices modulo \(k\). Their squared entries sum to one in each
+position. Both parties correct the cyclic shift and use the desired
+Schmidt bases. Alice sends the randomly chosen component and the
+shift together. Conversely, product Kraus matrices cannot increase
+the Schmidt rank of a pure state.

@@ -1,0 +1,133 @@
+\section{The leading block and the analytic cutoff}\label{sec:head}
+
+\subsection{The cost of the nonconstant harmonics}
+Write \(p=(d+v)/2\), the size of the larger sign class.
+Since \(z_j'=i(1-z_j^2)\), we can estimate the derivative
+of \(t\) one eigenvalue at a time. For \(l=\delta_j,\
+h=1-|\lambda_j|^2\in[0,l]\) use \(z_j^2-1=(\lambda_j^2-1)/(a+i s\lambda_j)^2\)
+and~\eqref{eq:9} to obtain
+\[
+\begin{aligned}
+ \E|z_j^2-1|^2
+ &=\frac{(2l-2h+h^2)(1-h/2)}{(1-l/2-h/2)^{3/2}}\le V(l),\\
+ V(l)&=\max\left\{\frac{2l}{(1-l/2)^{3/2}},
+                    \frac{l^2(1-l/2)}{(1-l)^{3/2}}\right\}.
+\end{aligned}
+\]
+The derivative with respect to \(h\) has the sign of
+\((2l+h-2)(2l+3h^2-10h+8)\); the second factor is positive since \(l\ge h\).
+The first factor changes sign at most once, from negative to
+positive, so the maximum occurs at an endpoint. Both endpoint bounds are
+increasing, and the first dominates up to \(l=2/3\) by direct comparison.
+
+If all \(l\le2/3\), the two signs have disjoint nonzero Fourier frequencies by
+Section~\ref{sec:resolvent}. Cauchy--Schwarz within each sign gives
+\(\E|t'|^2/d^2\le Z_0\) below. Otherwise there is just one exceptional index
+with \(l>2/3\); its cost is at most \(V(\delta)\). The remaining masses of the
+same and opposite signs, multiplied by \(3.68\), give numbers \(B_1,B_2\) of
+sum at most \(3.68(\delta-2/3)\).
+They bound the two sums of individual costs, since
+\(2/(1-(2/3)/2)^{3/2}<3.68\). Since \(B_1+B_2\le(p-1)V(\delta)\),
+\[
+ (\sqrt{V(\delta)}+\sqrt{(p-1)B_1})^2+p B_2
+        \le(\sqrt{V(\delta)}+\sqrt{(p-1)(B_1+B_2)})^2 .
+\]
+For fixed \(B_1+B_2\), the left side is nondecreasing in \(B_1\)
+since its derivative for \(B_1>0\) is
+\(\sqrt{(p-1)V(\delta)/B_1}-1\ge0\).
+Its maximum at \(B_2=0\) equals the right side.
+Thus the triangle inequality and Cauchy--Schwarz give
+the two bounds
+\[
+ Z_0=\frac{2p\delta}{d^2(1-\min(\delta,2/3)/2)^{3/2}},\qquad
+ Z_1=\frac{(\sqrt{V(\delta)}+\sqrt{3.68(p-1)(\delta-2/3)})^2}{d^2}
+\]
+with \(Z_1\) used only for \(\delta>2/3\).
+
+For a sharper bound retain the subtraction in Section~\ref{sec:resolvent}. On
+frequency \(-2k\epsilon_j,\ k\ge1\), the modulus of the coefficient of
+\(z_j-\epsilon_j\) is \(2|q_j|^k\). Replacing the squared frequency \(4k^2\)
+by \(4k^2-A\) therefore multiplies each single-index cost by
+\(1-(A/4)(1-|q_j|^2)^2/(1+|q_j|^2)\), by summing the series. Also
+\[
+ |q_j|^2\le Q_*=
+ \max\left\{\left(\frac{1-\sqrt\alpha}{1+\sqrt\alpha}\right)^2,
+       \frac{1-\sqrt{(1+\alpha)/2}}{1+\sqrt{(1+\alpha)/2}}\right\}.
+\]
+Indeed \(|q_j|^2=(2-h-2\sqrt{1-(l+h)/2})/(2-h+2\sqrt{1-(l+h)/2})\), whose
+derivative has the sign of \(-2+2l+h\); use \(h=0,l\), then \(l\le\delta\).
+Applying the same inequalities in the seminorm with weights \(4k^2-A\ge0\), we
+may take
+\begin{equation}\label{eq:13}
+          Z_*=\max(Z_0,Z_1)
+                   \left(1-\frac A4\frac{(1-Q_*)^2}{1+Q_*}\right),
+\end{equation}
+omitting \(Z_1\) when undefined.
+
+\subsection{Analytic cutoff}
+
+\begin{proposition}\label{prop:large}
+Inequality~\eqref{eq:7} is impossible for \(d\ge32\) with the
+choices~\eqref{eq:10} and~\eqref{eq:13}.
+\end{proposition}
+\begin{proof}
+First, if \(d\ge32\), then
+\[
+   \alpha\ge 0.48/d+(7/8)d\beta,\qquad m/d<1/5,\qquad r\le1/8 .
+\]
+For the first assertion the fraction multiplying \(\beta\) after~\eqref{eq:3}
+is at least \(4c-2\) because \((4-3\beta)(4c-2)\ge3c-1\). Divide by
+\(1-\delta/d+\sqrt c\le2\) and use \(2c-1\ge7/8\). For the constant use
+\(d\sqrt c\le d-1+1/(2(d+1))\) in \(c/(d\sqrt c+d-1)\). The other assertions
+follow from \(f\le1-c\) and~\eqref{eq:4}.
+
+To make the numerical slack explicit, put \(\xi=1/d\).
+We have \(47\xi\le12\sqrt\alpha\) by squaring and using
+\(\alpha\ge(12/25)\xi,\ \xi\le1/32\). Hence
+\[
+ \frac{M_*}{d^2}
+ =\frac{\xi}{2\sqrt\alpha}\left(\frac{\xi}{\alpha}+\xi\right)
+ \le\frac{6}{47}\left(\frac{25}{12}+\frac1{32}\right)<0.52^2.
+\]
+Also \(V(\delta)\le\max(4\sqrt2,\delta^2 M_*)\), so
+\(\sqrt{V(\delta)}/d\le0.52\). Therefore even the unweighted
+bound \(\E|t'|^2/d^2\) is at most \(0.52\):
+\(Z_0\le3.68/d\) and \(Z_1\le(0.52+0.2)^2\), using
+\(3.68(p-1)(\delta-2/3)/d^2\le3.68/(3d)<0.2^2\) in the
+exceptional case.
+
+In~\eqref{eq:10} use \((d/(d-2))^{d-2}\le e^2<7.39\) and
+\(\alpha^{-1/4}\le\sqrt{M_*}\). Since
+\[
+ 7.39\sqrt{1+11/64}<8.1,\qquad
+ 7.39\cdot1.35\cdot1.5^2\cdot\frac{32}{30}<24,
+\]
+we get \(C\le8.1\sqrt{M_*}+24M_*/d\). Finally
+\(\beta\le8\alpha/(7d)\) and \(M_*\le\alpha^{-3/2}\) give
+\[
+ 2\beta C+7.39\beta^2 M_* \le
+ \frac{16}{7}\left(\frac{8.1}{d}+\frac{24}{d^2\sqrt\alpha}\right)
+                            +\frac{10}{d^2}<1.04 .
+\]
+For the strict sign substitute \(\alpha\ge0.48/d\);
+the resulting terms decrease in \(d\) and sum to less than
+\(1.026\) at \(d=32\). But the left side of~\eqref{eq:7} is at
+least \(4u^2d/(d+2)-2>1.63\), since \(u\ge1-1/62\).
+This contradicts \(0.52+1.04<1.63\) and \(g\ge0\).
+\end{proof}
+
+\paragraph{A shorter route in large dimensions.}
+For this range one can avoid both the harmonic subtraction and
+the gain \(g\). Indeed, write
+\(Q_{\mathrm{av}}=1+(\E|t|^2+H)/d^2\ge J_0/d^2\).
+Then \(\tr(PS)/d^2\ge uQ_{\mathrm{av}}\), and the estimates on
+the raw derivative terms yield
+\(S_0/d^2\le2Q_{\mathrm{av}}+0.52+1.04\).
+The second inertia bound implies
+\[
+ (2-\beta)^2 Q_{\mathrm{av}}^2
+ \le (Q_{\mathrm{av}}+2/d)(2Q_{\mathrm{av}}+1.56),
+\]
+which is impossible after dividing by \(Q_{\mathrm{av}}^2\),
+using \(Q_{\mathrm{av}}\ge1,\ \beta\le1/31,\ d\ge32\).
+For smaller dimensions we keep the full force of~\eqref{eq:7}.

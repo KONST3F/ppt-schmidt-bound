@@ -1,0 +1,146 @@
+\section{A spectral pencil with a dominant direction}\label{sec:pencil}
+
+For the rest of the proof \(d\ge6\), and \(\Gamma\) acts on the
+second factor. Suppose there is a counterexample. Since the cone of
+Schmidt number at most \(d-1\) is closed, we may add a small multiple
+of the identity and assume \(\rho,\rho^\Gamma>0\). Normalization
+is immaterial. Separation gives a Hermitian form \(W\) on \(M_d\)
+such that \(\tr(W\rho)<0\) and
+\(\langle X|W|X\rangle>0\) on every nonzero singular matrix: add a
+small positive multiple of the identity to the separating form
+to obtain strict positivity. Every complex subspace of dimension
+two contains a nonzero singular matrix, since the homogeneous
+determinant on two generators vanishes somewhere on \(\C P^1\).
+Thus the nonpositive spectral subspace of \(W\) has dimension one,
+and its eigenvalue is negative.
+
+\subsection{Normalization}
+
+Let \(|A_j\rangle\) be the images under \(\sqrt\rho\) of an
+orthonormal eigenbasis of \(\sqrt\rho\,W\sqrt\rho\).
+Then \(\rho=\sum_{j=0}^{d^2-1}[A_j]\). In coordinates
+\(\sum_j z_j|A_j\rangle\) the form \(W\), up to a positive factor,
+becomes
+\[
+  -|z_0|^2+\sum_{j\ge1}b_j|z_j|^2,\qquad
+  b_1\ge b_2\ge\cdots>0,\qquad \sum_{j\ge1}b_j<1.
+\]
+The last inequality is the trace condition. The matrix \(A_0\)
+must be invertible. Filtering the first subsystem by \(A_0^{-1}\)
+preserves strict PPT. Write \(X_j=A_0^{-1}A_j\), so \(X_0=I\),
+and \(Y_j=X_j/\sqrt{b_j}\) for \(j\ge1\). If \(\lambda\) is any
+eigenvalue of \(\sum_{j\ge1}z_jX_j\), then
+\(\sum_{j\ge1} z_j A_j-\lambda A_0\) is singular. Applying \(W\)
+and setting \(w_j=\sqrt{b_j}z_j\) gives the spectral radius bound
+\begin{equation}\label{eq:1}
+       \spr\!\left(\sum_{j\ge1}w_jY_j\right)^2
+                  \le\sum_{j\ge1}|w_j|^2.
+\end{equation}
+The inequality is strict on the coefficient unit sphere because
+the \(A_j\) are linearly independent. The slack is uniform by
+compactness. Perturb \(Y_1\) slightly to have simple spectrum,
+preserving~\eqref{eq:1} and strict PPT by continuity. Multiplying
+\(Y_1\) by a phase, arrange that \(\tr(Y_1^2)\) is real and
+nonnegative. We retain \(X_1=\sqrt{b_1}Y_1\) for the modified
+matrix. We use only the pencil and its weights from now on.
+
+\subsection{A quadratic trace bound}
+
+Since \([X]^\Gamma=(X\otimes X^\dagger)F\), define
+\[
+ T=\sum_{j\ge1}X_j\otimes X_j^\dagger,\qquad
+ P=\left(\sum_{j\ge0}[X_j]\right)^\Gamma=(I+T)F>0,\qquad
+ c=\frac{d-1}{d+1}.
+\]
+Take a Gram factor \(P=BB^\dagger\) and set \(S=B^\dagger F B\).
+Cyclicity gives \(\tr S^j=\tr((I+T)^j)\) for \(j=1,2\).
+Let \(E\) project orthogonally onto the span of the adjoints of rows
+\(B_{ii}\) and \(B_{ij}+B_{ji}\) for \(i<j\). Put
+\(k=\tr E\le r_+=d(d+1)/2\).
+The columns of \(B(I-E)\) are antisymmetric, so
+\(\tr(S-SE)=\tr((I-E)S(I-E))=-\|B(I-E)\|_2^2\)
+in Frobenius norm. Set \(a=1+c\), so \(ar_+=d^2\). Expanding gives
+\[
+ \begin{aligned}
+ \tr(T^2)-2c\tr T-d^2c
+ &=\tr(S^2)-2a\tr S+a^2r_+\\
+ &=\|S-aE\|_2^2+2a\|B(I-E)\|_2^2+a^2(r_+-k)\ge0 .
+ \end{aligned}
+\]
+Taking tensor product traces, we obtain
+\(\tr T=\sum_{j\ge1}|\tr X_j|^2\ge0\) and
+\begin{equation}\label{eq:2}
+     d^2c+2c\tr T\le\tr(T^2)
+      =\sum_{i,j\ge1}|\tr(X_iX_j)|^2 .
+\end{equation}
+
+The symmetric matrix \(G=(\tr(Y_iY_j)/d)_{i,j\ge1}\) is a
+contraction: by~\eqref{eq:1}, \(|w^\top G w|\le\|w\|^2\)
+using the sum of the squares of the eigenvalues.
+Polarization at the sum and difference of two unit vectors gives
+\(|v^\top G w|\le1\). Thus every row of \(G\) has norm at most
+one, and \(2b_i b_j\le b_i^2+b_j^2\) implies
+\[
+ c\le \sum_{i,j\ge1} b_i b_j |G_{ij}|^2
+       \le\sum_{i\ge1}b_i^2\le b_1 .
+\]
+Put
+\[
+ b=b_1,\qquad \beta=1-b,\qquad D=Y_1,\qquad
+ \delta=d-\tr(D^2),\qquad \alpha=1-\delta,\qquad \mu=\tr D/d .
+\]
+We call \(I,D\) the leading pair and the \(Y_j\) with \(j>1\) the
+tail. Add a zero matrix to the tail with the missing weight, so
+\(\sum_{j>1} b_j=\beta\). The inequalities \(c\le b^2+\beta^2\)
+and \(b\ge c\) imply \(b\beta\le1/(d+1)\), hence
+\(0<\beta\le1/(d-1)\).
+
+Separating the first row and column of \(G\) bounds
+\(\tr(T^2)/d^2\) from above by
+\[
+ b^2(1-\delta/d)^2+
+ 2b\beta\bigl(1-(1-\delta/d)^2\bigr)+\beta^2 .
+\]
+Here the mixed terms use the unused squared row norm, and the
+tail uses \(|G_{ij}|\le1\). Subtracting \(c\) and applying
+\eqref{eq:2}, we obtain
+\begin{equation}\label{eq:3}
+\begin{aligned}
+ f(\beta,\delta)&=1-2\beta+2\beta^2
+ -(1-4\beta+3\beta^2)(2\delta/d-\delta^2/d^2)-c,\\
+ b|\tr D|^2+\sum_{j>1}b_j|\tr Y_j|^2&\le b m^2,
+ \qquad m^2=\frac{d^2f(\beta,\delta)}{2cb}.
+\end{aligned}
+\end{equation}
+In particular \(f\ge0\), or equivalently
+\[
+ (1-\delta/d)^2-c\ge
+    \beta\,\frac{4c-2+(1-3c)\beta}{(1-\beta)(1-3\beta)}\ge0.
+\]
+The last sign follows from \(c\ge5/7,\ \beta\le1/5\). As
+\(\tr(D^2)\ge0\), we have
+\[
+ \alpha\ge d\sqrt c-(d-1)=\frac{c}{d\sqrt c+d-1}\ge\frac1{3d}.
+\]
+
+\subsection{Two spectral half-planes}
+
+Let \(\lambda_j=x_j+i y_j\) be the eigenvalues of \(D\), now
+indexed by \(1\le j\le d\), and put
+\(\delta_j=1-x_j^2+y_j^2\). By~\eqref{eq:1},
+\(|\lambda_j|\le1\). Hence \(2y_j^2\le\delta_j\),
+\(\sum_j\delta_j=\delta<1\), and \(|x_j|\ge\sqrt\alpha\).
+Define
+\[
+ \epsilon_j=\sgn x_j,\qquad
+ v=\left|\sum_j\epsilon_j\right|,\qquad
+ x=|\re\tr D|,\qquad r=|\im\mu|.
+\]
+We will use
+\begin{equation}\label{eq:4}
+ |v-x|\le1-\sqrt\alpha,\qquad
+ r\le\min\left\{\sqrt{\frac{\delta}{2d}},
+                     \frac{\sqrt{m^2-x^2}}d\right\}<0.3 .
+\end{equation}
+Indeed, \(\sum_j(1-|x_j|)\le\delta/(1+\sqrt\alpha)\).
+The bounds on \(r\) follow from Cauchy--Schwarz and~\eqref{eq:3}.

@@ -1,0 +1,173 @@
+\section{A rational cover for dimensions six through thirty-one}
+\label{sec:cert}
+
+We specify the arithmetic certificate for the remaining instances
+of~\eqref{eq:7}. The auxiliary files contain both a short procedure
+to generate the subdivision and a separate check of the resulting
+tree. The point of the subdivision is to bound the entire continuous
+parameter domain, including the boundary of each box.
+
+\subsection{Parameters and outward rounding}
+
+For each \(6\le d\le31\) take all integers \(0\le v\le d\) with
+\(v\equiv d\pmod 2\). By Sections~\ref{sec:pencil}
+and~\ref{sec:resolvent}, every hypothetical counterexample lies
+in an initial box
+\[
+  0\le\beta\le\frac1{d-1},\qquad
+  0\le\delta\le1-\frac1{3d},\qquad
+  0\le x\le\begin{cases}1&v=0,\\d&v>0.\end{cases}
+\]
+There are \(260\) such boxes. We include the limiting face \(\beta=0\)
+in the tests, without dividing by the true \(\beta\).
+
+Write a subbox as
+\([\beta_-,\beta_+]\times[\delta_-,q]\times[x_-,x_+]\).
+All evaluations use rational arithmetic. For a nonnegative rational
+\(s\), use the root bounds
+\[
+ \operatorname{lo}(s)=10^{-8}
+      \left\lfloor\sqrt{\lfloor10^{16}s\rfloor}\right\rfloor,
+ \qquad
+ \operatorname{hi}(s)=\operatorname{lo}(s)+10^{-8}.
+\]
+Thus \(\operatorname{lo}(s)\le\sqrt s<\operatorname{hi}(s)\).
+The nested floor is computed by integer square root.
+
+The function \(f\) in~\eqref{eq:3} is nonincreasing in both
+arguments. Indeed its \(\beta\)-derivative increases with
+\(\beta\) and on the whole domain is bounded above by
+\(-2+4/5+(4-6/5)(2/6)<0\); the \(\delta\)-derivative is
+nonpositive. If \(f(\beta_-,\delta_-)<0\), discard the box.
+Otherwise put
+\[
+ \begin{aligned}
+ \widehat m&=\operatorname{hi}
+ \left(\frac{d^2 f(\beta_-,\delta_-)}{2c(1-\beta_+)}\right),&
+ \alpha_-&=1-q,\qquad t=\operatorname{lo}(\alpha_-),\\
+ X_-&=\max(x_-,v-1+t),&
+ X_+&=\min(x_+,\widehat m,v+1-t).
+ \end{aligned}
+\]
+Then \(m\le\widehat m\) and \(X_-\le x\le X_+\).
+Discard the box if \(X_->X_+\), or if \(d\) is odd and
+\(\widehat m^2<\alpha_-\), since then \(x\ge\sqrt\alpha\).
+
+\subsection{The strict comparisons}
+
+Let \(\mathcal R\) be a lower bound for
+\[
+ \frac{4u^2J_0^2/N-2J_0}{d^2}+g-Z_*-7.39\beta^2M_* .
+\]
+Use \(u=1-\beta_+/2\) in this bound, \(\beta_-\) and \(t\)
+in \(g\), and \((1+\alpha_-)/(2\alpha_-t)\) for an upper
+bound on \(M_*\). Evaluate~\eqref{eq:13} from above at
+\(\delta=q,\ \beta=\beta_+\): \(Z_0,Z_1\) increase on their
+domains, \(A\) decreases with \(\beta\), and \(Q_*\) increases
+with \(\delta\). Round roots up in positive numerators and down
+in denominators and in the decreasing fractions defining \(Q_*\).
+A box is ruled out as soon as one of the following upper bounds
+for \(2\beta C\) is \emph{strictly} below \(\mathcal R\).
+
+\paragraph{Determinant test.}
+Use~\eqref{eq:10} with \(q,\widehat m\), the upper bound on
+\(M_*\), \(\alpha^{-1/4}\le1/\operatorname{lo}(t)\), and
+\[
+ r\le\min\left\{\operatorname{hi}(\widehat m^2-X_-^2)/d,
+                          \operatorname{hi}(q/(2d))\right\}.
+\]
+Bound the exterior \(\beta\) by \(\beta_+\).
+
+\paragraph{First disk test.}
+For \(100a_0\in\{35,30,40,45,25,50\}\), let \(L_0=1-a_0^2\).
+When \(L_0>q\), use the common positive
+\(\rho_0=(L_0-q)/(2d)\) in~\eqref{eq:17}.
+For each \(Y\) this only shrinks the disk about its actual center.
+We make this choice before evaluating~\eqref{eq:15}, which need
+not be monotone in \(\rho_0\). Set \(K_+=2dq-q^2\),
+\(O=\operatorname{hi}(K_+)/(2d)\ge |o|\) and
+\(U=(\operatorname{hi}(\rho_0+O^2)+O)^2\).
+Bound \(B\) from above using the lower root, and \(z\) from
+above using this \(B\) and \(U\), including the optional
+\(L_0\) bound in Lemma~\ref{lem:disk}.
+At fixed \(\rho_0\) the resulting right side of~\eqref{eq:15}
+increases with \(U,B,z,\delta,R_0^2\).
+
+More precisely, after weighting and summing the disk estimates,
+the factor \(\beta R_0^2\) is replaced by
+\(\beta_+\rho_0+W\), where \(W\) bounds
+\(\sum_{j>1}b_j|o_j|^2\). One may take
+\(W=\beta_+K_+/(4d^2)\).
+For odd \(d\), take the smaller of this and the upper bound on
+\(\beta K'/(4d^2)\) obtained from~\eqref{eq:18} with
+\(\Delta\le\widehat m^2-\alpha_-\), \(b\le1-\beta_-\) and
+\(\beta\le\beta_+\), cancelling \(\beta\) before evaluation.
+This improvement applies to \(W\) only, not to \(O\) or \(U\).
+
+\paragraph{Second disk test.}
+Only for \((d,v)=(6,0)\), try
+\[
+ (100a_0,10k)\in\{(28,5),(30,7),(34,7),(25,5)\}.
+\]
+Use \(T=d\) if \(\beta_-=0\); otherwise bound \(T_0\) in
+\eqref{eq:19} by the smaller of \(d\) and
+\(\operatorname{hi}((1-\beta_-)(\widehat m^2-X_-^2)/\beta_-)\).
+Denote this upper bound by \(T\). Choose the common value
+\(Q_0=\max(32,2(d-1)+(1+k)T^2)\).
+If \(H_-=2-q-(2+1/k)a_0^2-(1+k)X_+^2>0\), take
+\(\rho_0=H_-/Q_0\) in~\eqref{eq:20}. Since \(H_-\le H_0\),
+this again shrinks the disk without changing the center, which
+uses the actual \(c_Y,x_0,t_Y\) with the common \(Q_0\).
+Set \(O=(\operatorname{hi}(K_+)+(1+k)X_+T)/Q_0\) and
+\(W=\beta_+O^2\), proceeding as above without the optional
+\(L_0\) bound.
+
+\subsection{Subdivision and verification}
+
+If none of the tests succeeds, bisect the interval whose score,
+in coordinate order, is largest:
+\[
+ (d-1)(\beta_+-\beta_-),\qquad q-\delta_-,\qquad
+ \begin{cases}
+  (x_+-x_-)/6 &(d,v)=(6,0),\\
+  0 &\text{otherwise}.
+ \end{cases}
+\]
+Break ties by the first coordinate in this list. Both child
+intervals contain the midpoint. The following counts are obtained
+by applying the tests in the order just specified.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Exclusion at a terminal box & Number of boxes\\
+\midrule
+Infeasible parameters & 885\\
+Determinant test, \eqref{eq:10} & 699\\
+First disk, \eqref{eq:17} & 191\\
+Second disk, \eqref{eq:20} & 584\\
+\midrule
+Total & \(2\,359\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The maximal depth is \(25\). The complete verification procedure
+is in \path{computations/finite_cover.py}. Unresolved boxes at the
+depth guard cause an error, never acceptance.
+The accompanying Lean development checks the bisection plans
+and their rational leaf tests independently of the generator;
+see \texttt{PPT.Finite.finite\_cover}. At a bisection only
+the comparison of a coordinate with a rational midpoint is
+required. In particular no assumption that the point itself
+is rational enters the covering argument. The passage from
+the matrix problem to the tests is a mathematical argument
+in this paper.
+
+Every initial box is the union of its terminal boxes, by induction
+on the finite subdivision tree. On each terminal box either the
+parameters are impossible or~\eqref{eq:7} fails. This proves
+Theorem~\ref{thm:main} for \(6\le d\le31\). Together with
+Proposition~\ref{prop:large}, Section~\ref{sec:compression}
+and the small-dimensional results in Section~\ref{sec:result},
+this completes the proof.\hfill\(\square\)

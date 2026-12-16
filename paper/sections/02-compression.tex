@@ -1,0 +1,223 @@
+\section{Two Schur complements in dimension five}
+\label{sec:compression}
+
+\begin{lemma}[Lifting a separable compression]\label{lem:lift}
+Let \(\rho\ge0\) on \(\C^d\otimes\C^d\), let
+\(U\subset\C^d\) be a complex two-plane and set
+\(P=P_U\otimes I\), where \(P_U\) is the orthogonal projection.
+If \(P\rho P\) is separable, possibly zero, then
+\(\SN(\rho)\le d-1\).
+\end{lemma}
+
+\begin{proof}
+This is the codimension estimate of~\cite[Lemma~15(i)]{CYT}
+in the case of a separable compression. For a direct proof,
+factor \(\rho=XX^\dagger\) and \(P\rho P=YY^\dagger\), choosing
+product columns for \(Y\). Pad both factors with zero columns to a
+common width. Equality of row Gram matrices gives a unitary \(V\)
+such that \(PXV=Y\). Each column of \(XV\) is the sum of a product
+vector or zero and a vector supported on \(U^\perp\otimes\C^d\).
+Its Schmidt rank is therefore at most \(1+(d-2)\).
+\end{proof}
+
+We prove the stronger assertion that a separable compression exists
+when \(d=5\). It suffices to treat a positive definite PPT operator:
+apply the result to \(\rho+\varepsilon I\) and use compactness of the
+rank-two projections and closedness of the separable cone as
+\(\varepsilon\downarrow0\). Throughout this section partial transpose
+may be taken on the first factor.
+
+\subsection{Polynomial Schur sections}
+
+Let \(A=B=\C^5\) and fix a complex three-plane \(A_0\subset A\).
+Choose a real line \(J_1\subset A_0\) with complex span \(A_1\).
+Then choose a real line \(J_2\subset A\ominus A_1\) with complex
+span \(A_2\), and set \(U=A_1\oplus A_2\).
+Similarly choose a real line \(J_3\) in \(B\) and a real line \(J_4\)
+in the complex orthogonal complement of its span; denote the
+resulting orthogonal complex lines by \(W_1,W_2\).
+Set \(B_0=B,\ B_i=B_{i-1}\ominus W_i\) and
+\(H_i=\operatorname{Hom}_{\C}(W_i,B_i)\) for \(i=1,2\).
+All four complex lines are complexifications of their defining real
+lines, with the natural embedding.
+
+Let \(E=\Herm_0(U)\) be the real space of traceless Hermitian
+operators with the trace inner product. Choose two real lines
+\(\ell_i\subset E\) independently, and let \(L_i=\ell_i^\perp\).
+These choices give successive projectivizations of real bundles
+of ranks \(6,8,10,8,3,3\), beginning over a point. In particular the second
+axis is chosen from \(E\), not from \(L_1\).
+
+Write the compression of \(\rho\) to \(U\otimes B\) as \(T_0\).
+For \(R\) on \(U\otimes B_{i-1}\), form its blocks
+\(\left(\begin{smallmatrix}D&C^\dagger\\C&N\end{smallmatrix}\right)\)
+relative to \(W_i\oplus B_i\), identifying \(D\) with an endomorphism
+of \(U\) and \(C\) with an element of \(\End(U)\otimes H_i\). Put
+\[
+ \begin{aligned}
+ \mathcal S_i(R)&=(\det D)N-C(\operatorname{adj}D\otimes I_{W_i})C^\dagger,\\
+ \mathcal J_i(R)&=(\tr D)C-D\otimes\tr_U C .
+ \end{aligned}
+\]
+Here \(\operatorname{adj}D=(\tr D)I_U-D\), and \(\tr_U\) in the
+second line traces the endomorphism factor only. The first map is
+cubic under real scaling and the second is quadratic.
+They are globally defined polynomial maps on the compressed
+blocks, which can be written using orthogonal projections in the
+ambient spaces. The trace of \(\mathcal J_i(R)\) on \(U\) is zero.
+
+Project \(\mathcal J_1(T_0)\) and
+\(\mathcal J_2(\mathcal S_1(T_0))\) onto
+\((L_i\otimes_{\R}\C)\otimes H_i\) for \(i=1,2\), respectively.
+The two projections define continuous sections \(\sigma_i\).
+Indeed the block spaces and projections vary continuously, and
+trace and adjugate commute with unitary changes of the adapted
+frames. No continuously chosen diagonalizing frames or inverses
+are needed for these sections.
+
+\begin{lemma}\label{lem:axes}
+If \(\sigma_1=\sigma_2=0\) at some parameters, then \(T_0\) is separable.
+\end{lemma}
+
+\begin{proof}
+For a positive definite \(R\), its pivot block \(D\) and ordinary
+Schur remainder \(N-C(D^{-1}\otimes I_{W_i})C^\dagger\) are
+positive definite. Its polynomial remainder \(\mathcal S_i(R)\)
+is \(\det D\) times the ordinary remainder. Consequently
+\(\sigma_2\) is \((\det D_1)^2\) times the projected
+\(\mathcal J_2\) of the ordinary first remainder, with \(D_1\)
+the first pivot block. Its vanishing is unchanged.
+
+At either zero, every coefficient of \(C\) in the \(H_i\) factor
+is a linear combination of \(D\) and a Hermitian generator of
+\(\ell_i\). This follows by dividing the identity for
+\(\mathcal J_i(R)\) by the positive \(\tr D\).
+Normalize \(D\) to \(I\) by local congruence with \(D^{-1/2}\).
+The normalized coefficients of \(C\) are then diagonal in an
+eigenbasis of the normalized Hermitian generator. Writing \(Z\)
+for these normalized couplings, the positive pivot
+\(\binom{I}{Z}\begin{pmatrix}I&Z^\dagger\end{pmatrix}\)
+is a sum of two product projectors, one for each first-factor
+coordinate. It is unchanged by partial transpose on that factor
+in the adapted eigenbasis. The difference is the embedded
+normalized Schur complement. If \(R\) is PPT, the transposed
+difference is again positive because it is the ordinary Schur
+complement of the transposed normalized operator, whose pivot
+and couplings are unchanged. Undoing the congruence preserves
+PPT and separability of the respective terms.
+
+Apply this argument twice, allowing unrelated eigenbases. The
+final remainder is PPT on \(2\times3\), hence separable by~\cite{HHH}.
+Adding back both separable pivots proves the claim.
+\end{proof}
+
+\subsection{A nonzero top class}
+
+\begin{proposition}\label{prop:chern}
+The sections \(\sigma_1,\sigma_2\) have a common zero.
+\end{proposition}
+
+\begin{proof}
+Use mod-two cohomology. For the projectivization of a real
+rank-\(r\) bundle \(G\), the real projective-bundle theorem gives
+the basis \(1,x,\ldots,x^{r-1}\) over the base, with
+\(x=w_1\) of the tautological real line and monic relation
+\(x^r+w_1(G)x^{r-1}+\cdots+w_r(G)=0\).
+We use the Whitney product formula and additivity of \(w_1\)
+under tensor product of real lines.
+
+Write \(s,t,p,q,x_1,x_2\) for the first classes of the six
+tautological lines, in order, and set
+\[
+ a=s^2,\quad b=t^2,\quad y=p^2,\quad z=q^2,\quad
+ c=a+b,\quad X_i=x_i^2 .
+\]
+The real bundle underlying a complexified real line has total
+Stiefel--Whitney class \(1+w_1^2\). Thus the complement at the
+second stage has total class \((1+a)^{-1}\), and at the fourth
+stage \((1+y)^{-1}\). The projective relations give
+\[
+ \begin{gathered}
+ a^3=0,\quad b^4+ab^3+a^2b^2=0,\quad
+ y^5=0,\quad z^4+yz^3+y^2z^2+y^3z+y^4=0 .
+ \end{gathered}
+\]
+Multiplying the two monic relations by \(a+b\) and \(y+z\)
+respectively gives \(b^5=z^5=0\).
+The diagonal direction of \(E\) is trivial, and its off-diagonal
+part is the underlying real plane of \(\operatorname{Hom}_\C(A_1,A_2)\).
+Consequently \(w(E)=1+c\). The two axis relations imply
+\(x_i^3=cx_i\) and \(X_i^2=cX_i\).
+
+Let \(K_i=L_i\otimes_\R\C\) and \(V_i=K_i\otimes_\C H_i\).
+We compute the top class of \((V_1\oplus V_2)_\R\), a real
+bundle of rank \(28\). Write \(D(h)=1+h u\), with \(u\) a
+formal variable tracking even real degree. If \(J\) complexifies
+a real line whose first class squared is \(h\), the even total
+class polynomial of \((K_i\otimes J)_\R\) is
+\[
+ F_{i,h}=D(h+c)D(h+c+X_i).
+\]
+To see this, add the summand \((\ell_i\otimes_\R\C)\otimes J\).
+The result is \(E_\C\otimes J\), whose even polynomial is
+\(D(h)D(h+c)^2\) by the diagonal and off-diagonal decomposition
+above. The added line has polynomial \(D(h+X_i)\), and
+\[
+ D(h+c+X_i)D(h+X_i)=D(h+c)D(h)
+\]
+by \(X_i^2=cX_i\). Cancellation of a polynomial with constant
+term one is valid by comparing successive coefficients.
+
+The complement decompositions of \(H_1,H_2\) are
+\[
+ H_1\oplus\C\cong (W_1^*)^{\oplus5},\qquad
+ H_2\oplus\C\oplus(W_2^*\otimes W_1)\cong (W_2^*)^{\oplus5}.
+\]
+Tensor with \(K_i\) and apply the preceding formula.
+For a concise calculation put
+\[
+ \begin{aligned}
+ B_1(h)&=D(h)^4+yu D(h)^3+y^4u^4,\\
+ B_2(h)&=D(h)^3+yu D(h)^2+y(y+z)u^2D(h)+y(y+z)^2u^3 .
+ \end{aligned}
+\]
+Then \(D(h)B_1(h)=D(h+y)^5\) and
+\(D(h)D(h+y+z)B_2(h)=D(h+z)^5\).
+For the first identity expand \(D(h+y)=D(h)+yu\) and use
+\(y^5=0\). For the second, multiply the displayed \(B_2\)
+by \(D(h+y+z)\) and use \(z^4=y(y+z)^3,\ z^5=0\).
+The stabilizing terms have no odd classes, so neither do the
+\((V_i)_\R\). Their even total polynomials are
+\(B_i(c)B_i(c+X_i)\).
+
+Let \(g_i(h)\) be the leading coefficient of \(B_i(h)\) in \(u\):
+\[
+ g_1(h)=h^4+yh^3+y^4,\qquad
+ g_2(h)=h^3+yh^2+y(y+z)h+y(y+z)^2.
+\]
+The top factors \(g_i(c)g_i(c+X_i)\) reduce to
+\(g_i(c)^2+X_i f_i\), since \((c+X_i)^j=c^j+c^{j-1}X_i\)
+for \(j\ge1\). Here
+\[
+ f_1=g_1(c)(c^3+c^2y),\qquad
+ f_2=g_2(c)(c^2+cy+y(y+z)).
+\]
+The coefficient of \(x_1^2x_2^2\) in the top class is \(f_1 f_2\).
+The polynomial \(f_2\) has degree at most three in \(z\), with
+\(z^3\) coefficient \(y^2\). The \(y^4\) coefficient of \(f_1y^2\)
+modulo \(y^5\) is \(c^5\). Finally
+\[
+             c^5=ab^4=a^2b^3 .
+\]
+Thus the coefficient of \(s^4t^6p^8q^6x_1^2x_2^2\) in the
+iterated projective-bundle basis is one. All these exponents
+are below the corresponding real bundle ranks. In particular
+\(w_{28}((V_1\oplus V_2)_\R)\ne0\).
+
+A nowhere-zero pair of sections would split off a trivial
+real line from this rank-\(28\) bundle, forcing \(w_{28}=0\)
+by Whitney's formula. Hence they have a common zero.
+\end{proof}
+
+Proposition~\ref{prop:chern} and Lemmas~\ref{lem:axes}
+and~\ref{lem:lift} prove Theorem~\ref{thm:main} for \(d=5\).
