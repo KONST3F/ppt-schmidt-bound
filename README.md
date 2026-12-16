@@ -1,5 +1,7 @@
 # Positive partial transpose excludes maximal Schmidt number in square systems
 
+[![DOI: 10.5281/zenodo.25297431](https://zenodo.org/badge/DOI/10.5281/zenodo.25297431.svg)](https://doi.org/10.5281/zenodo.25297431)
+
 [Read the paper (PDF)](paper/main.pdf) · [Main theorem in Lean](lean/PPT/EndToEnd/Main.lean) · [Matrix formulation](lean/VerifySpec.lean) · [Paper-to-Lean map](paper/LEAN-CORRESPONDENCE.md)
 
 A pure state on two $d$-dimensional systems can have Schmidt rank $d$. Can a mixed state with positive partial transpose (PPT) require a vector of that rank in **every** pure-state decomposition? The paper gives a negative answer for all $d \ge 2$. This is the Schmidt-number form of [Conjecture II.1 of Christandl, Müller-Hermes and Wolf](https://arxiv.org/abs/1807.01266v2).
@@ -64,9 +66,25 @@ The research, mathematical proof, Lean formalization and manuscript were develop
 
 ## Citation
 
-Please cite this work by title and year.
+Please cite the [archived version](https://zenodo.org/records/25297431) by title and DOI.
 
-> Positive partial transpose excludes maximal Schmidt number in square systems (2026).
+> *Positive partial transpose excludes maximal Schmidt number in square systems* (2026). Version 1.0.0 [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25297431](https://doi.org/10.5281/zenodo.25297431)
+
+<details>
+<summary>Copy BibTeX</summary>
+
+```bibtex
+@misc{PPTSchmidtBound2026,
+  title        = {{Positive partial transpose excludes maximal Schmidt number in square systems}},
+  year         = {2026},
+  version      = {1.0.0},
+  howpublished = {Zenodo preprint},
+  doi          = {10.5281/zenodo.25297431},
+  url          = {https://doi.org/10.5281/zenodo.25297431}
+}
+```
+
+</details>
 
 ## License
 
